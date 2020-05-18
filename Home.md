@@ -2,5 +2,6 @@
 
 ## Whitepaper
 
+* [Terminology](https://github.com/bandprotocol/bandchain/wiki/Terminology)
 * [System Overview](https://github.com/bandprotocol/bandchain/wiki/System-Overview)
 * [Token Economics](https://github.com/bandprotocol/bandchain/wiki/Token-Economics)
