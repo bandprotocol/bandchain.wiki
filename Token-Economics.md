@@ -1,5 +1,3 @@
-# Token Economics
-
 ## Band Token and Use Cases
 
 BandChain currently utilizes its native BAND token as the sole token on its network. The chain then uses the promise of receiving reward tokens as an incentive for validators to produce new blocks and submit responses to data requests. Additionally, any network participants can use the tokens in 3 ways:
