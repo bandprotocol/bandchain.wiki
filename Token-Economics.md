@@ -50,7 +50,7 @@ If the votes passed, nodes on the network would see 2 different blocks at the sa
 
 To prevent such attempts at double signing, Cosmos, and by extension BandChain, is implemented so that any validators that double-sign are slashed, with the slashed amount being [SLASH_FRACTION_DOUBlESIGNING] of all tokens bonded to them.
 
-### Unresponsiveness
+### Unresponsiveness (Phase 1+)
 
 Finally, we also slash validators if they consistently fail to respond to data requests. If a validator failed to respond to [CONSECUTIVE_UNRESPONSIVE_REQUESTS] consecutive requests, they will be slashed an amount equal to [SLASH_FRACTION_UNRESPONSIVENESS]
 
