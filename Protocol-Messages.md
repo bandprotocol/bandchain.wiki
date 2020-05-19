@@ -81,7 +81,7 @@ Requests a new data based on an existing oracle script. A data request will be a
 | Calldata       | `string`         | The data passed over to the oracle script for the script to use during its execution                                                                       |
 | AskCount       | `int64`          | The number of validators that are requested to respond to this request                                                                                     |
 | MinCount       | `int64`          | The minimum number of validators necessary for the request to proceed to the execution phase                                                               |
-| ClientID       | `int64`          | the unique identifier of this oracle request, as specified by the client. This same unique ID will be sent back to the requester with the oracle response. |
+| ClientID       | `string`         | the unique identifier of this oracle request, as specified by the client. This same unique ID will be sent back to the requester with the oracle response. |
 
 ### MsgReportData
 
