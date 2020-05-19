@@ -40,7 +40,7 @@ If a validator misbehaves, their delegated stake will be partially slashed. Ther
 
 ### Excessive Downtime
 
-One of the validators' main functions is to propose and subsequently commit new blocks onto the chain. Thus, if a validator has not participated in more than [MIN_SIGNED_PER_WINDOW] of the last [SIGNED_BLOCK_WINDOW] block proposals and commits, we will consider that they are not properly performing their function. As a consequence, we will slash the total value staked to them by [SLASH_FRACTION_DOWNTIME].
+One of the validators' main functions is to propose and subsequently commit new blocks onto the chain. Thus, if a validator has not participated in more than `[MIN_SIGNED_PER_WINDOW]` of the last `[SIGNED_BLOCK_WINDOW]` block proposals and commits, we will consider that they are not properly performing their function. As a consequence, we will slash the total value staked to them by `[SLASH_FRACTION_DOWNTIME]`.
 
 ### Double Signing
 
@@ -48,11 +48,11 @@ During a double signing, the block proposer in the consensus round attempts to c
 
 If the votes passed, nodes on the network would see 2 different blocks at the same height, each with different contents and hashes. From this point on, we say that the network has “forked”. The consequence of this is there will now be two versions of the “truth”.
 
-To prevent such attempts at double signing, Cosmos, and by extension BandChain, is implemented so that any validators that double-sign are slashed, with the slashed amount being [SLASH_FRACTION_DOUBlESIGNING] of all tokens bonded to them.
+To prevent such attempts at double signing, Cosmos, and by extension BandChain, is implemented so that any validators that double-sign are slashed, with the slashed amount being `[SLASH_FRACTION_DOUBlESIGNING]` of all tokens bonded to them.
 
 ### Unresponsiveness (Phase 1+)
 
-Finally, we also slash validators if they consistently fail to respond to data requests. If a validator failed to respond to [CONSECUTIVE_UNRESPONSIVE_REQUESTS] consecutive requests, they will be slashed an amount equal to [SLASH_FRACTION_UNRESPONSIVENESS]
+Finally, we also slash validators if they consistently fail to respond to data requests. If a validator failed to respond to `[CONSECUTIVE_UNRESPONSIVE_REQUESTS]` consecutive requests, they will be slashed an amount equal to `[SLASH_FRACTION_UNRESPONSIVENESS]`
 
 ## Gas and Network Fee
 
