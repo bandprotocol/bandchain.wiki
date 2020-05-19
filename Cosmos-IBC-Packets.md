@@ -1,4 +1,4 @@
-## IBC Compatibility Overview
+## IBC Overview
 
 In addition to our own [lite client protocol](https://github.com/bandprotocol/bandchain/wiki/Lite-Client-Verification), we also allow interaction with our data oracle through Cosmos' [Inter-Blockchain-Communication](https://cosmos.network/ibc/), or IBC, protocol. This allows other IBC-compatible blockchains to request data from BandChain.
 
@@ -33,8 +33,18 @@ Subsequently, this is the packet that will be relayed from BandChain back to the
 
 ## Requesting Data from BandChain Oracle using IBC
 
-To make a request to BandChain's oracle using IBC, the module on some chain `A` looking to make the request must generate an [`OracleRequestPacketData`](#oraclerequestpacketdata) data packet to be relayed. Using their chain's IBC module, they must then relay the message through to BandChain's own IBC module, which will proceed to further send it to the chain's `oracle` module. Once the request packet is successfully received, it will be converted into BandChain's native [`MsgRequestData`](https://github.com/bandprotocol/bandchain/wiki/Protocol-Messages#msgrequestdata) message type, which will then be treated the same way as any other [oracle data request](https://github.com/bandprotocol/bandchain/wiki/System-Overview#oracle-data-request-initialization).
+To make a request to BandChain's oracle using IBC, the module on another IBC-compatible blockchain looking to make the request must generate an [`OracleRequestPacketData`](#oraclerequestpacketdata) data packet to be relayed. Using their chain's IBC module, they must then relay the message through to BandChain's own IBC module, which will proceed to further send it to the chain's `oracle` module. Once the request packet is successfully received, the subsequent flow is the same as how BandChain handles a native [`MsgRequestData`](https://github.com/bandprotocol/bandchain/wiki/Protocol-Messages#msgrequestdata) message type.
 
-Once the requested data is successfully retrieved and stored on BandChain, an [`OracleResponsePacketData`](#oracleresponsepacketdata) data packet containing the result and other information about the response will be relayed back using the same IBC relayer to the chain `A` and the specific module that requested the data.
+Those who are interested in the full oracle data request process should refer to the system overview [section](https://github.com/bandprotocol/bandchain/wiki/System-Overview#oracle-data-request). To summarize, however, the data request flow consists of the following steps:
 
-For more information on IBC, its architecture, and other information, please see Cosmos' Interchain Standards [documentation](https://github.com/cosmos/ics).
+- Once the transaction resulting from the request is confirmed, the chain’s validators proceed to fetch the requested oracle data from the data sources specified by the requested oracle script
+- Each validator selected for the particular request will then proceeed to retrieve data from each of the data source
+- If a validator's retrieval is successful, they will submit back a report to BandChain containing the result they received from each of the data source
+
+If the number of validators that managed to successfully submit the report exceeds the `minCount` specified in the `OracleRequestPacketData`, the chain then computes an aggregate final value.
+
+Unlike in the case of a non-IBC data request, this final result is not stored on BandChain, but is instead directly relayed back to the requesting chain and module in the form of a [`OracleResponsePacketData`](#oracleresponsepacketdata) data packet.
+
+As a slight aside, a data request to BandChain generally takes about 5 minutes from submitting the initial request until the requester received back the requested result. This is because BandChain's blocktime is set at approximately 2 seconds, and a request and subsequent report message will each take up one block worth of time.
+
+This section presented an overview of how IBC can be used to make an oracle data request on BandChain. For more information on IBC itself, its architecture, and other related topics, please see Cosmos' Interchain Standards [documentation](https://github.com/cosmos/ics).
