@@ -1,4 +1,4 @@
-# Welcome to the BandChain wiki!
+# Welcome to the BandChain Wiki!
 
 ## Whitepaper
 
