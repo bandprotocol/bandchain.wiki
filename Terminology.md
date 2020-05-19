@@ -45,7 +45,7 @@ getent hosts $1 | awk '{ print $1 }'
 
 When someone wants to request data from BandChain's oracle, they must do so by calling one of the available oracle scripts. An oracle script is an executable program that encodes (1) the set of raw data requests to the sources it needs and (2) the way to aggregate raw data reports into the final result. These sources can be the data sources published on the network, as well as other oracle scripts. Oracle scripts are also Turing-complete and can be programmed in multiple languages. This composability and Turing-completeness makes oracle scripts very similar to [smart contracts](https://en.wikipedia.org/wiki/Smart_contract). 
 
-To create an oracle script, the creator must broadcast a `MsgCreateOracleScript` *(TODO: LINK TO MSGCREATEORACLESCRIPT)* to BandChain. The contents of the message includes:
+To create an oracle script, the creator must broadcast a [`MsgCreateOracleScript`](https://github.com/bandprotocol/bandchain/wiki/Protocol-Messages#msgcreateoraclescript) to BandChain. The contents of the message includes:
 
 - the sender who wishes to create the oracle script
 - the owner of the oracle script, if specified
