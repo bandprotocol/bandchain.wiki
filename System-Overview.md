@@ -32,17 +32,17 @@ On BandChain, anyone can submit and register a data source into the system. To p
 
 ### Oracle Scripts
 
-An oracle script is an executable program that encodes (1) the set of raw data requests to the sources it needs and (2) the way to aggregate raw data reports into the final result. These sources can be the data sources published on the network, as well as other oracle scripts. This composability makes oracle scripts very similar to [smart contracts](https://en.wikipedia.org/wiki/Smart_contract). See the terminology section *(TODO: LINK TO ORACLE SCRIPT TERMMINOLOGY)* for more information on oracle scripts, including its features and limitations.
+An oracle script is an executable program that encodes (1) the set of raw data requests to the sources it needs and (2) the way to aggregate raw data reports into the final result. These sources can be the data sources published on the network, as well as other oracle scripts. This composability makes oracle scripts very similar to [smart contracts](https://en.wikipedia.org/wiki/Smart_contract). See the [terminology section](https://github.com/bandprotocol/bandchain/wiki/Terminology#oracle-scripts) for more information on oracle scripts, including its features and limitations.
 
 ### Oracle Data Request Initialization
 
-A data request to Band's oracle begins when an external party requests data from the oracle by broadcasting `MsgRequestData` *(TODO: LINK TO MSGREQUESTDATA DESCRIPTION)*. The contents of the message includes the oracle script the requester wants to invoke and other query and security parameters.
+A data request to Band's oracle begins when an external party requests data from the oracle by broadcasting [`MsgRequestData`](https://github.com/bandprotocol/bandchain/wiki/Protocol-Messages#msgrequestdata). The contents of the message includes the oracle script the requester wants to invoke and other query and security parameters.
 
 Once the data transaction is confirmed on BandChain, the requested oracle script will begin its execution. The script's execution process can be split into two phases. 
 
 ### Fetching Data from Specified Data Sources
 
-First, the oracle script's preparation function will emit the set of raw data requests necessary to continue the script's execution.The chain's validators, who are chosen at random *(TODO: LINK TO DECENTRALIZED VALIDATOR SAMPLING SECTION)* for security reasons, will then inspect the raw data requests and execute the associated data sources' procedures as instructed by the request. Each validator that successfully retrieved the data will then submit a raw data report to BandChain, containing the results they got from each of the data sources, by broadcasting `MsgReportData` *(TODO: LINK TO MSGREPORTDATA DESCRIPTION)*. Once a sufficient number of validators, specified in the data request’s security parameters, have reported the their results, BandChain will begin executing the oracle script’s second phase.
+First, the oracle script's preparation function will emit the set of raw data requests necessary to continue the script's execution.The chain's validators, who are chosen at random *(TODO: LINK TO DECENTRALIZED VALIDATOR SAMPLING SECTION)* for security reasons, will then inspect the raw data requests and execute the associated data sources' procedures as instructed by the request. Each validator that successfully retrieved the data will then submit a raw data report to BandChain, containing the results they got from each of the data sources, by broadcasting [`MsgReportData`](https://github.com/bandprotocol/bandchain/wiki/Protocol-Messages#msgreportdata). Once a sufficient number of validators, specified in the data request’s security parameters, have reported the their results, BandChain will begin executing the oracle script’s second phase.
 
 ### Saving the request result onto BandChain
 
