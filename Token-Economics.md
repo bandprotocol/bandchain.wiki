@@ -62,6 +62,7 @@ In the Cosmos SDK, gas is a unit that is used to track the consumption of resour
 2. To prevent abuse from the end user
 
 Extending from the second point, gas consumed during the execution of a message is priced. This results in a fee, the value of which is equal to the gas value multiplied by the price. Each block validator can subjectively set the minimum gas fee that must be reached for them to process the transaction, and choose whatever transactions it wants to include in the block it is proposing, as long as the total gas limit is not exceeded.
+
 During periods when there is a high amount of transactions that is waiting to be processed, a bidding-like scenario will occur where senders try to get their transaction included in the upcoming block. They do this by trying to have a higher proposed fee than other senders. Note that all pending transactions will eventually be sent, regardless of the fee amount proposed by the sender. The amount of gas the sender is proposing to pay only determines the likelihood that their transaction will be sent first.
 
 ## Gas Calculation Schedule
