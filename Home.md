@@ -5,3 +5,4 @@
 * [Terminology](https://github.com/bandprotocol/bandchain/wiki/Terminology)
 * [System Overview](https://github.com/bandprotocol/bandchain/wiki/System-Overview)
 * [Token Economics](https://github.com/bandprotocol/bandchain/wiki/Token-Economics)
+* [Protocol Messages](https://github.com/bandprotocol/bandchain/wiki/Protocol-Messages)
