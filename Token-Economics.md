@@ -67,4 +67,6 @@ During periods when there is a high amount of transactions that is waiting to be
 
 ## Gas Calculation Schedule
 
-TBD
+To be written:
+- For storage-related operations, use similar model with Cosmos-SDK (fixed cost per seek, write/byte, read/byte)
+- For Owasm execution, there's a gas cost table for each opcode, similar to EVM/Ewasm. See here https://github.com/bandprotocol/bandchain/blob/master/chain/pkg/owasm/gas_policy.go
