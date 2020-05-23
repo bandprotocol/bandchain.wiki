@@ -5,7 +5,7 @@ A data source is the most fundamental unit in BandChain's oracle system. It desc
 - the sender who wish to create the data source
 - the owner of the data source, if specified
 - the name of the data source
-- the per-query fee that someone looking to use that data source needs to pay
+- (Phase 2+) the per-query fee that someone looking to use that data source needs to pay
 - the content of the executable to be run by block validators upon receiving a data request for this data source
 
 When registering the data source, the message sender can choose whether to specify an owner of the source. If an owner is specified, only the owner can make any changes to the data source once it is registered. They will also be the only party able to collect the accumulated request fees. On the other hand, if an owner is omitted, the data source can no longer be edited after it is registered. Note that the sender who creates the data source and the owner of the data source does not need to be the same.
