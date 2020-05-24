@@ -1,6 +1,10 @@
 # Welcome to the BandChain Wiki!
 
-## Whitepaper
+Band Protocol is a cross-chain data oracle platform that aggregates and connects real-world data and APIs to smart contracts.
+
+## Content
+
+### Whitepaper
 
 * [Terminology](https://github.com/bandprotocol/bandchain/wiki/Terminology)
 * [System Overview](https://github.com/bandprotocol/bandchain/wiki/System-Overview)
