@@ -13,7 +13,7 @@ The OEI modules defines a set of functions that are part of the Owasm Oracle Env
 
 ##### `getAskCount() -> i64`
 
-Gets the number of validators that the current data request specifies.
+GetAskCount returns the number of validators asked to work for this oracle query.
 
 Returns:
 
@@ -21,7 +21,7 @@ Returns:
 
 ##### `getMinCount() -> i64`
 
-Gets the number of validators that is enough to push this data request into the aggregation phase.
+GetMinCount returns the minimum number of validators to move to aggregation phase.
 
 Returns:
 
@@ -29,7 +29,7 @@ Returns:
 
 ##### `getAnsCount() -> i64`
 
-Gets the number of validators among the requested ones that replied with raw data reports. Return zero during the _preparation_ phase.
+GetAnsCount returns the number of validators that submit answers. Zero during preparation.
 
 Returns:
 
@@ -37,7 +37,7 @@ Returns:
 
 ##### `getPrepareBlockTime() -> i64`
 
-Gets the time at which the _preparation_ phase of this data request was being run.
+GetPrepareBlockTime returns the time of *preparation* phase was run.
 
 Returns:
 
@@ -45,7 +45,7 @@ Returns:
 
 ##### `getAggregateBlockTime() -> i64`
 
-Gets the time at which the _aggregation_ phase of this data request was being run. Return zero during the _preparation_ phase.
+GetAggregateBlockTime returns the time of *aggregation* phase. Zero during preparation.
 
 Returns:
 
@@ -53,7 +53,7 @@ Returns:
 
 ##### `pub fn readValidatorAddress(validatorIndex: i64, resultOffset: *mut u8) -> i64`
 
-Reads the address of a validator at the given index.
+ReadValidatorAddress returns the 20-byte validator address at the specified index and offset
 
 Parameters:
 
@@ -62,7 +62,7 @@ Parameters:
 
 ##### `getCallDataSize() -> i32`
 
-Gets the size of calldata set by the current function's caller in bytes. For the outermost function call, the data is always the data request's encoded parameters.
+GetCallDataSize returns the size of calldata set by the current function's caller in bytes. For the outermost function call, the data is always the data request's encoded parameters.
 
 Returns:
 
@@ -70,7 +70,7 @@ Returns:
 
 ##### `readCallData(i32ptr, i32, i32) -> ()`
 
-Reads the specific part of calldata into the runtime memory. The function will fail if `seekOffset + resultSize > getCallDataSize()`.
+readCallData returns the specific part of calldata into the runtime memory. The function will fail if `seekOffset + resultSize > getCallDataSize()`.
 
 Parameters:
 
@@ -80,7 +80,7 @@ Parameters:
 
 ##### `saveReturnData(i32ptr, i32, i32) -> ()`
 
-Saves the specific part of memory as the return data of the current Owasm execution.
+saveReturnData saves the specific part of memory as the return data of the current Owasm execution.
 
 Parameters:
 
@@ -89,9 +89,7 @@ Parameters:
 
 ##### `requestExternalData(i64, i64, i32ptr, i32)`
 
-[sec:owasm-request-external-data]: #requestExternalDatai64-i64-i32ptr-i32
-
-Issues a raw data request for a specific data source to block validators. The function can only be called during the preparation phase of an oracle script.
+RequestExternalData issues a raw data request for a specific data source to block validators. The function can only be called during the preparation phase of an oracle script.
 
 Parameters:
 
@@ -102,7 +100,7 @@ Parameters:
 
 ##### `getExternalDataSize(i64, i32) -> i32`
 
-Gets the size of raw data report for a specific raw data request from a specific block validator. Return `-1` if the validator did not report data.
+GetExternalDataSize returns the size of raw data report for a specific raw data request from a specific block validator. Return `-1` if the validator did not report data.
 
 Parameters:
 
@@ -111,7 +109,7 @@ Parameters:
 
 ##### `readExternalData(i64, i32, i32ptr, i32, i32) -> ()`
 
-Reads the specific part of raw data reports into the runtime memory. The function will fail if `seekOffset + resultSize > getExternalDataSize()`.
+ReadExternalData reads the specific part of raw data reports into the runtime memory. The function will fail if `seekOffset + resultSize > getExternalDataSize()`.
 
 Parameters:
 
@@ -128,3 +126,7 @@ The Owasm extension module provides a convenient way to write oracle scripts tha
 #### Ext Module Functions
 
 TBD
+
+## Usage
+
+TBD\
