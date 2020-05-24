@@ -48,7 +48,7 @@ First, the oracle script's preparation function will emit the set of raw data re
 
 ### Saving the request result onto BandChain
 
-This second phase begins by aggregating all of the validators' reports into a final singular result. This final result is then permanently stored in BandChain's application state. Once stored, the result becomes available on the chain's state tree and can be sent to other blockchains through Inter-Blockchain Communication *(TODO: LINK TO IBC SECTION)*.
+This second phase begins by aggregating all of the validators' reports into a final singular result. This final result is then permanently stored in BandChain's application state. Once stored, the result becomes available on the chain's state tree and can be sent to other blockchains through [Inter-Blockchain Communication](https://github.com/bandprotocol/bandchain/wiki/Cosmos-IBC-Packets).
 
 ![Oracle Data Request Flow](https://i.ibb.co/MMchB80/oracle-request-flow.png)
 
