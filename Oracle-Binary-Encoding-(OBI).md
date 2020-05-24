@@ -103,4 +103,4 @@ As an example, below is an example OBI schema of an oracle script to fetch a cry
 
 ## Reference Implementations
 
-TBD
+OBI serialization libraries are being actively developed in multiple programming languages. Head over to [BandChain's OBI module](https://github.com/bandprotocol/bandchain/tree/master/obi) to see all currently available implementation.
