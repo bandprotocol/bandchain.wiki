@@ -51,6 +51,8 @@ To create an oracle script, the creator must broadcast a [`MsgCreateOracleScript
 - the owner of the oracle script, if specified
 - the name of the oracle script
 - the Owasm *(TODO: LINK TO OWASM SECTION)* compiled binary attached to this oracle script
+- the schema detailing the inputs and outputs of this oracle script, as well as the corresponding types
+- the URL for the source code of this oracle script
 
 Similar to data sources, the sender who wishes to create the oracle script does not have to be the same as the owner of the oracle script specified in the message. 
 
