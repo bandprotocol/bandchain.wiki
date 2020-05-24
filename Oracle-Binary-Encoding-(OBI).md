@@ -88,7 +88,17 @@ As an example, below is an example OBI schema of an oracle script to fetch a cry
   ^       ^     ^
   |       |     +- 64-bit le encode of 1000000000 is 0x00ca9a3b00000000
   |       +------- "BTC" data is encoded as 0x42544
-  +----0---------- 32-bit le encode of length 3 is 0x03000000
+  +--------------- 32-bit le encode of length 3 is 0x03000000
+
+
+{
+  "price": 9268300000000, 
+  "sources": [
+    {"name": "CoinGecko", "time": 1590305341}, 
+    {"name": "CryptoCompare", "time": 1590305362}
+  ] 
+}
+0x00abbaf16d0800000200000009000000436f696e4765636b6f3d22ca5e000000000d00000043727970746f436f6d706172655222ca5e00000000
 ```
 
 ## Reference Implementations
