@@ -20,3 +20,38 @@ The Owasm Execution Interface module aims to help in defining the execution step
 - getting the min and ask [counts](https://github.com/bandprotocol/bandchain/wiki/Protocol-Messages#msgrequestdata) of the request
 - getting the block times when the prepare and aggregate phases of the oracle script was run
 - getting the result of a [data source](https://github.com/bandprotocol/bandchain/wiki/Protocol-Messages#msgrequestdata) from a validator's [report](https://github.com/bandprotocol/bandchain/wiki/Protocol-Messages#msgrequestdata)
+
+## Example Usage
+
+The code below, written in Rust, shows an example usage of the Owasm library.
+
+```rust
+use borsh::{BorshDeserialize, BorshSchema, BorshSerialize};
+use owasm::{execute_entry_point, ext, oei, prepare_entry_point};
+
+#[derive(BorshDeserialize, BorshSchema)]
+struct Input {
+    symbol: String,
+    multiplier: u64,
+}
+
+#[derive(BorshSerialize, BorshSchema)]
+struct Output {
+    px: u64,
+}
+
+#[no_mangle]
+fn prepare_impl(input: Input) {
+    // Yahoo price data source
+    oei::request_external_data(14, 1, &input.symbol.as_bytes());
+}
+
+#[no_mangle]
+fn execute_impl(input: Input) -> Output {
+    let avg: f64 = ext::load_average(1);
+    Output { px: (avg * input.multiplier as f64) as u64 }
+}
+
+prepare_entry_point!(prepare_impl);
+execute_entry_point!(execute_impl);
+```
