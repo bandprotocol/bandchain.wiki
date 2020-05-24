@@ -9,7 +9,7 @@ The Owasm library consists of two primary modules: `owasm/oei` and `owasm/ext`.
 
 The OEI modules defines a set of functions that are part of the Owasm Oracle Environment Interface. These functions are then accessible to an oracle script during its execution.
 
-#### `OEI` Module Functions
+#### OEI Module Functions
 
 ##### `getAskCount() -> i64`
 
@@ -125,6 +125,6 @@ Parameters:
 
 The Owasm extension module provides a convenient way to write oracle scripts that connect to various public APIs. Examples of these are functions to calculate the mean, median, and majority values from the validator's reported results, which can be used during the aggregation phase of an oracle script,
 
-#### `Ext` Module Functions
+#### Ext Module Functions
 
 TBD
