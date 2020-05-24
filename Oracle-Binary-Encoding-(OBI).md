@@ -2,7 +2,7 @@ Orable Binary Encoding (OBI) is the standard way to serialized and deserialize b
 
 - **Compactness**: OBI schema will be stored on-chain and passed around between blockchains. Thus, it is important to keep the size of the schema specification as small as possible.
 - **Simplicity & Portability**: As a blockchain-agnostic protocol, OBI serialization and deserialization must be easy to implemented in any environment. Complex platform-specific features are not supported.
-- **Readablilty**: Lastly, OBI is intended to be used as the communication tools between oracle script creators and smart contract developers. It must be intuitive for readers to understand the OBI underlying objects from reading the schema.
+- **Readablilty**: Lastly, OBI is intended to be used as the communication tool between oracle script creators and smart contract developers. It must be intuitive for readers to understand the OBI underlying objects from reading the schema.
 
 ## Technical Specification
 
