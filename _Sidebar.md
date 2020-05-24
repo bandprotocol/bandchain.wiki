@@ -11,3 +11,4 @@
 # Technical Specifications
 
 * [Oracle Binary Encoding (OBI)](https://github.com/bandprotocol/bandchain/wiki/Oracle-Binary-Encoding-(OBI))
+* [Oracle WebAssembly (Owasm)](https://github.com/bandprotocol/bandchain/wiki/Oracle-WebAssembly-(Owasm))
