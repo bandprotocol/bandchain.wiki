@@ -13,3 +13,7 @@ Band Protocol is a cross-chain data oracle platform that aggregates and connects
 * [Protocol Messages](https://github.com/bandprotocol/bandchain/wiki/Protocol-Messages)
 * [Lite Client Protocol](https://github.com/bandprotocol/bandchain/wiki/Lite-Client-Protocol)
 * [Cosmos IBC Packets](https://github.com/bandprotocol/bandchain/wiki/Cosmos-IBC-Packets)
+
+### Technical Specifications
+
+* [Oracle Binary Encoding (OBI)](../Oracle-Binary-Encoding-(OBI))
