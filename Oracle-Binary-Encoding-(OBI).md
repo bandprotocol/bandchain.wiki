@@ -43,7 +43,7 @@ type indv_schema :=
 | String
 | Bytes
 | Vector(indv_schema)
-| Struct([(string,indv_schema)])
+| Struct([(string, indv_schema)])
 
 (* An OBI schema is essentially a list of individual schemas. *)
 type obi_schema := [indv_schema]
@@ -76,7 +76,7 @@ As an example, below is an example OBI schema of an oracle script to fetch a cry
   multiplier: u64
 } / {
   price: u64,
-  sources: [{name:string,time:u64}]
+  sources: [{ name: string, time: u64 }]
 }
 ```
 
@@ -87,7 +87,7 @@ As an example, below is an example OBI schema of an oracle script to fetch a cry
 0x0300000042544300ca9a3b00000000
   ^       ^     ^
   |       |     +- 64-bit le encode of 1000000000 is 0x00ca9a3b00000000
-  |       +------- "BTC" data is encoded as 0x42544
+  |       +------- "BTC" data is encoded as 0x425443
   +--------------- 32-bit le encode of length 3 is 0x03000000
 
 
