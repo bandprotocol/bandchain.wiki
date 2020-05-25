@@ -1,5 +1,5 @@
 
-Oracle WebAssembly, or Owasm for short, is Band Protocol's  Domain Specific Language (DSL) for writing [oracle scripts](./Terminology#oracle-scripts) to be used in the BandChain ecosystem.
+Oracle WebAssembly, or Owasm for short, is Band Protocol's  Domain Specific Language (DSL) for writing oracle scripts [oracle scripts](./Terminology#oracle-scripts) to be used in the BandChain ecosystem.
 
 ## Owasm Library Structure
 
@@ -121,12 +121,95 @@ Parameters:
 
 ### `Owasm/Ext`
 
-The Owasm extension module provides a convenient way to write oracle scripts that connect to various public APIs. Examples of these are functions to calculate the mean, median, and majority values from the validator's reported results, which can be used during the aggregation phase of an oracle script,
-
-#### Ext Module Functions
-
-TBD
+The Owasm extension module provides a convenient way to write oracle scripts that connect to various public APIs. Examples of these are functions to calculate the mean, median, and majority values from the validator's reported results, which can be used during the aggregation phase of an oracle script. The full list of functions and its implementation can be found [here](https://github.com/bandprotocol/bandchain/blob/master/owasm/src/ext/mod.rs).
 
 ## Usage
 
-TBD
+To illustrate an example usage of the Owasm library, we will be using the  example below. The code is based off an oracle script that retrieves the price of a stock.
+
+```rust
+use obi::{OBIDeserialize, OBISchema, OBISerialize};
+use owasm::{execute_entry_point, ext, oei, prepare_entry_point};
+
+#[derive(OBIDeserialize, OBISchema)]
+struct Input {
+    symbol: String,
+    multiplier: u64,
+}
+
+#[derive(OBISerialize, OBISchema)]
+struct Output {
+    px: u64,
+}
+
+#[no_mangle]
+fn prepare_impl(input: Input) {
+    // Yahoo price data source
+    oei::request_external_data(14, 1, &input.symbol.as_bytes());
+}
+
+#[no_mangle]
+fn execute_impl(input: Input) -> Output {
+    let avg: f64 = ext::load_average(1);
+    Output { px: (avg * input.multiplier as f64) as u64 }
+}
+
+prepare_entry_point!(prepare_impl);
+execute_entry_point!(execute_impl);
+```
+
+The script starts off by defining the input and output structs. In this case, the input comprises of the stock ticker (`string`) and the multiplier we want to multiply the stock's price by (`u64`). On the other hand, the output is simply the price of the stock multiplied by the multiplier, returned as a `u64` value.
+
+Once the input and output structs and types have been defined, we move on to defining the preparation and execution phases the oracle script, defined by `prepare_impl` and `execute_impl`, respectively.
+
+The `prepare_impl` function takes the previously-defined input struct as an argument. The function itself then only peforms one task; calling the [`request_external_data`](https://github.com/bandprotocol/bandchain/blob/master/owasm/src/oei/mod.rs#L48) function in the `oei` module.  However, if you look at the implementation, shown below, `request_external_data` itself makes a subsequent call to `requestExternalData`, which is then ultimately resolved by BandChain through [`resolver.go`](https://github.com/bandprotocol/bandchain/blob/master/chain/pkg/owasm/resolver.go#L38).
+
+// EXPAND AND CLARIFY ON OWASM-CHAIN PASS-OFF
+
+```rust
+pub fn request_external_data(data_source_id: i64, external_id: i64, calldata: &[u8]) {
+    unsafe {
+        assert_eq!(
+            0,
+            raw::requestExternalData(
+                data_source_id,
+                external_id,
+                calldata.as_ptr(),
+                calldata.len() as i64
+            )
+        )
+    }
+}
+```
+
+The `execute_impl` function takes in the input type as an argument as well, but also returns the output struct type, as one might expect. It then starts by computing the final value of the request through calling [`load_average`](https://github.com/bandprotocol/bandchain/blob/master/owasm/src/ext/mod.rs#L21) function from the `ext` module. It then proceeds to use the computed average to construct and return the appropriate output struct.
+
+Once we have defined the functions for both stages of the oracle script's execution, we need to pass in the appriopriate input values and actually make the function calls. To do so, oracle script writer can use our macros defined in [`macros.rs`](https://github.com/bandprotocol/bandchain/blob/master/owasm/src/macros.rs), also shown below. The aim of these macros is to reduce the load of the script writer by handling the work of retrieving the calldata, deserializing it, and using it to construct the appropriate input struct for them.
+
+```rust
+#[macro_export]
+macro_rules! prepare_entry_point {
+    ($name:ident) => {
+        #[no_mangle]
+        pub fn prepare() {
+            $name(OBIDeserialize::try_from_slice(&oei::get_calldata()).unwrap());
+        }
+    };
+}
+
+#[macro_export]
+macro_rules! execute_entry_point {
+    ($name:ident) => {
+        #[no_mangle]
+        pub fn execute() {
+            oei::save_return_data(
+                &$name(OBIDeserialize::try_from_slice(&oei::get_calldata()).unwrap())
+                    .try_to_vec()
+                    .unwrap(),
+            );
+        }
+    };
+}
+```
+
+The last two lines of the oracle script above shows the macros in action.
