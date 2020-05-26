@@ -9,7 +9,7 @@ Oracle Binary Encoding (OBI) is the standard way to serialized and deserialize b
 An OBI schema is essentially a non self-describing binary serialization format of multiple objects. Import points are noted below:
 
 - An OBI schema consists of one or more individual schemas. In most cases, an OBI schema will consist of two individual schemas: the input type and the output type.
-- 6 sizes (8-bit, 16-bit, 32-bit, 64-bit, 128-bit, and 256-bit) of signed and unsigned integers are supported. There are all serialized into little-endian bytes.
+- 6 sizes (8-bit, 16-bit, 32-bit, 64-bit, 128-bit, and 256-bit) of signed and unsigned integers are supported. There are all serialized into big-endian bytes.
 - Strings, bytes, vectors are serialized with their length as u32 first, followed by their contents.
 - Structs are serialized field by field in the declaration order.
 
@@ -84,11 +84,11 @@ As an example, below is an example OBI schema of an oracle script to fetch a cry
 
 ```
 {"symbol": "BTC", "multiplier": 1000000000}
-0x0300000042544300ca9a3b00000000
+0x00000003425443000000003b9aca00
   ^       ^     ^
-  |       |     +- 64-bit le encode of 1000000000 is 0x00ca9a3b00000000
+  |       |     +- 64-bit be encode of 1000000000 is 0x000000003b9aca00
   |       +------- "BTC" data is encoded as 0x425443
-  +--------------- 32-bit le encode of length 3 is 0x03000000
+  +--------------- 32-bit be encode of length 3 is 0x00000003
 
 
 {
@@ -98,7 +98,7 @@ As an example, below is an example OBI schema of an oracle script to fetch a cry
     {"name": "CryptoCompare", "time": 1590305362}
   ] 
 }
-0x00abbaf16d0800000200000009000000436f696e4765636b6f3d22ca5e000000000d00000043727970746f436f6d706172655222ca5e00000000
+0x0000086df1baab000000000200000009436f696e4765636b6f000000005eca223d0000000d43727970746f436f6d70617265000000005eca2252
 ```
 
 ## Reference Implementations
