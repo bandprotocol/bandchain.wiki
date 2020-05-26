@@ -51,11 +51,11 @@ type obi_schema := [indv_schema]
 (* Encode serializes the given object into bytes. *)
 let encode (s : indv_schema) (o : object) :=
   match s with
-  | Int(sz) => le_signed_encode(o, sz)
-  | Uint(sz) => le_unsigned_encode(o, sz)
-  | String => le_unsigned_encode(len(o), 32) ++ bytes_of_string(o)
-  | Bytes => le_unsigned_encode(len(o), 32) ++ o
-  | Vector(s) => le_unsigned_encode(len(o), 32) ++ concat (map o (encode s))
+  | Int(sz) => be_signed_encode(o, sz)
+  | Uint(sz) => be_unsigned_encode(o, sz)
+  | String => be_unsigned_encode(len(o), 32) ++ bytes_of_string(o)
+  | Bytes => be_unsigned_encode(len(o), 32) ++ o
+  | Vector(s) => be_unsigned_encode(len(o), 32) ++ concat (map o (encode s))
   | Struct(fs) => concat (map fs (fun (f, s) => encode s o[f]))
 ```
 
