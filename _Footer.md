@@ -1,1 +1,1 @@
-Created with ❤ from Bangkok, Thailand
+❤
