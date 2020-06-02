@@ -54,12 +54,12 @@ From a validator's perspective, all they have to do to execute a data source is 
 | Error | Error message |   
 | --- | --- |
 | Missing executable value | `executable` field is missing from JSON request 
-| Missing calldata value | `calldata` field is missing from JSON request 
-| Missing timeout value | `timeout` field is missing from JSON request
 | Executable value exceed | `executable` value exceed max size 
+| Missing calldata value | `calldata` field is missing from JSON request 
 | Calldata value exceed | `calldata` exceeded max size 
-| Runtime value exceed | Runtime exceeded max size
+| Missing timeout value | `timeout` field is missing from JSON request
 | Invalid timeout format | `timeout` type is invalid
+| Runtime value exceed | Runtime exceeded max size
 
 ##### 200 OK
 
