@@ -1,12 +1,12 @@
-The remote data source executor executes the [data source scripts](https://github.com/bandprotocol/bandchain/wiki/Terminology#data-sources) that are stored on BandChain in order to retrieve data from the data providers. The executor itself is a [`Function-as-a-Service`](https://en.wikipedia.org/wiki/Function_as_a_service) hosted on a cloud service provider, and is intended to separate data source script execution processes from those related to the validator node itself. From a validator's perspective, all they have to do to execute a data source is to send an executable file content in JSON format (the data source script), along with the relevant calldata, to an endpoint.
+The remote data source executor executes the [data source scripts](https://github.com/bandprotocol/bandchain/wiki/Terminology#data-sources) that are stored on BandChain in order to retrieve data from the data providers. The executor itself is a [`Function-as-a-Service`](https://en.wikipedia.org/wiki/Function_as_a_service) hosted on a cloud service provider, and is intended to separate data source script execution processes from those related to the validator node itself. 
 
-This separation of execution aims to prevent the validator nodes from being overloaded or from crashing in cases where the data sources are not working properly (e.g. infinite loop, bad code execution, etc.).
+From a validator's perspective, all they have to do to execute a data source is to send an executable file content in JSON format (the data source script), along with the relevant calldata, to an endpoint. This separation of execution aims to prevent the validator nodes from being overloaded or from crashing in cases where the data sources are not working properly (e.g. infinite loop, bad code execution, etc.).
 
 ### Resource
 
   Endpoint | HTTP Request Method  |  Description |   
 |---|---|---|
-| `/execute` | `POST` | execute data source script |
+| `/execute` | `POST` | Executes the data source script |
  
 ### Request
 
@@ -44,9 +44,9 @@ This separation of execution aims to prevent the validator nodes from being over
 
 |  Field | Type  |  Description |   
 |---|---|---|
-| returncode | `number` | exit code `0-255`  |
-| stdout | `string` | data source script output |
-| stderr | `string` | data source script error output |
+| returncode | `number` | Exit code `0-255`  |
+| stdout | `string` | Data source script output |
+| stderr | `string` | Data source script error output |
 | error | `string` | `""` or error message from executor |
 
 ##### 400 Bad Request
@@ -68,6 +68,6 @@ This separation of execution aims to prevent the validator nodes from being over
 | `0 - 255` | Executable errors from data source script run successfully | `N/A`
 | `111` | Execution timeout | Execution time limit exceeded | 
 | `112` | Stdout exceed | Stdout exceeded max size
-| `113` | Stderr exceed | Stderr exceeded max sizeed
+| `113` | Stderr exceed | Stderr exceeded max size
 | `126` | Execution fail | Data source script could not be invoked | 
 
