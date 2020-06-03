@@ -1,12 +1,12 @@
-The remote data source executor executes the [data source scripts](https://github.com/bandprotocol/bandchain/wiki/Terminology#data-sources) that are stored on BandChain in order to retrieve data from the data providers. The executor itself is a [`Function-as-a-Service`](https://en.wikipedia.org/wiki/Function_as_a_service) hosted on a cloud service provider, and is intended to separate data source script execution processes from those related to the validator node itself. 
+The remote data source executor executes the [data sources](https://github.com/bandprotocol/bandchain/wiki/Terminology#data-sources) stored on BandChain in order to retrieve data from the data providers. The executor itself is a [`Function-as-a-Service`](https://en.wikipedia.org/wiki/Function_as_a_service) hosted on a cloud service provider. 
 
-From a validator's perspective, all they have to do to execute a data source is to send an executable file content in JSON format (the data source script), along with the relevant calldata, to an endpoint. This separation of execution aims to prevent the validator nodes from being overloaded or from crashing in cases where the data sources are not working properly (e.g. infinite loop, bad code execution, etc.).
+The goal of this design is to separate data source execution processes from processes related to the validator node itself. This separation of execution will be beneficial in cases where the data sources are not working correctly ( infinite loop, bad code execution, for example). In those cases, such separation can prevent validator nodes from overloading or crashing due to the error. Also, from a validator's perspective, all they have to do to execute a data source is to send an executable file content in JSON format (the data source script), along with the relevant calldata, to an endpoint, thus minimizing the work they have to do themselves.
 
 ### Resource
 
   Endpoint | HTTP Request Method  |  Description |   
 |---|---|---|
-| `/execute` | `POST` | Executes the data source script |
+| `/execute` | `POST` | Executes the data source |
  
 ### Request
 
@@ -18,8 +18,8 @@ From a validator's perspective, all they have to do to execute a data source is 
 
 |  Field | Type  |  Description |   
 |---|---|---|
-| executable | `string` | Base64-encoded data source script that the executor will execute  |
-| calldata | `string` | Bash-encoded input parameters of data source script |
+| executable | `string` | Base64-encoded data source that the executor will execute  |
+| calldata | `string` | Bash-encoded input parameters of data source |
 | timeout | `number` | Execution time limit (millisecond)
 
 ##### Example
@@ -45,8 +45,8 @@ From a validator's perspective, all they have to do to execute a data source is 
 |  Field | Type  |  Description |   
 |---|---|---|
 | returncode | `number` | Exit code `0-255`  |
-| stdout | `string` | Data source script output |
-| stderr | `string` | Data source script error output |
+| stdout | `string` | Data source output |
+| stderr | `string` | Data source error output |
 | error | `string` | `""` or error message from executor |
 
 #### Response Codes
@@ -55,11 +55,11 @@ From a validator's perspective, all they have to do to execute a data source is 
 
 | Exit code | Description | Error Message |   
 |---|---|---|
-| `0 - 255` | Executable errors from data source script run successfully | `N/A`
+| `0 - 255` | Executable errors from data source run successfully | `N/A`
 | `111` | Execution timeout | Execution time limit exceeded | 
 | `112` | Stdout exceed | Stdout exceeded max size
 | `113` | Stderr exceed | Stderr exceeded max size
-| `126` | Execution fail | Data source script could not be invoked | 
+| `126` | Execution fail | Data source could not be invoked | 
 
 
 
