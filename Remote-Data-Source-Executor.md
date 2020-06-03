@@ -49,17 +49,7 @@ From a validator's perspective, all they have to do to execute a data source is 
 | stderr | `string` | Data source script error output |
 | error | `string` | `""` or error message from executor |
 
-##### 400 Bad Request
-
-| Error | Error message |   
-| --- | --- |
-| Missing executable value | `executable` field is missing from JSON request 
-| Executable value exceed | `executable` value exceed max size 
-| Missing calldata value | `calldata` field is missing from JSON request 
-| Calldata value exceed | `calldata` exceeded max size 
-| Missing timeout value | `timeout` field is missing from JSON request
-| Invalid timeout format | `timeout` type is invalid
-| Runtime value exceed | Runtime exceeded max size
+#### Response Codes
 
 ##### 200 OK
 
@@ -71,3 +61,16 @@ From a validator's perspective, all they have to do to execute a data source is 
 | `113` | Stderr exceed | Stderr exceeded max size
 | `126` | Execution fail | Data source script could not be invoked | 
 
+
+
+##### 400 Bad Request
+
+| Error | Error message |   
+| --- | --- |
+| Missing executable value | `executable` field is missing from JSON request 
+| Executable value exceed | `executable` value exceed max size 
+| Missing calldata value | `calldata` field is missing from JSON request 
+| Calldata value exceed | `calldata` exceeded max size 
+| Missing timeout value | `timeout` field is missing from JSON request
+| Invalid timeout format | `timeout` type is invalid
+| Runtime value exceed | Runtime exceeded max size
