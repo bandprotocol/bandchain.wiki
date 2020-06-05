@@ -19,3 +19,4 @@ Band Protocol is a cross-chain data oracle platform that aggregates and connects
 * [Oracle Binary Encoding (OBI)](./Oracle-Binary-Encoding-(OBI))
 * [Oracle WebAssembly (Owasm)](./Oracle-WebAssembly-(Owasm))
 * [Remote Data Source Executor](./Remote-Data-Source-Executor)
+* [BandChain CLI & REST Endpoint](./BandChain-CLI-&-REST-Endpoint)
