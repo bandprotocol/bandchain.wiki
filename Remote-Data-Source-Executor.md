@@ -60,7 +60,7 @@ The goal of this design is to separate data source execution processes from proc
 | `111` | Execution timeout | Execution time limit exceeded | 
 | `112` | Stdout exceed | Stdout exceeded max size
 | `113` | Stderr exceed | Stderr exceeded max size
-| `126` | Execution fail | Data source could not be invoked | 
+| `126` | Execution fail | Execution fail | 
 
 
 
