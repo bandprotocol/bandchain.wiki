@@ -13,3 +13,4 @@
 * [Oracle Binary Encoding (OBI)](https://github.com/bandprotocol/bandchain/wiki/Oracle-Binary-Encoding-(OBI))
 * [Oracle WebAssembly (Owasm)](https://github.com/bandprotocol/bandchain/wiki/Oracle-WebAssembly-(Owasm))
 * [Remote Data Source Executor](https://github.com/bandprotocol/bandchain/wiki/Remote-Data-Source-Executor)
+* [BandChain CLI & REST Endpoint](https://github.com/bandprotocol/bandchain/wiki/BandChain-CLI-&-REST-Endpoint)
