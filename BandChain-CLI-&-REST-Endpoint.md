@@ -72,6 +72,23 @@ $ curl -X GET http://localhost:1317/oracle/requests/1
 #   ]
 # }
 ```
+## Search Data Requests by Query Info
+
+```bash
+$ bandcli query oracle requests --oid 1 --calldata AAAA --min-count 5 --limit 10 --page 2
+$ curl -X GET http://localhost:1317/oracle/requests?oid=1&calldata=AAAA&min-count=5&limit=10&page=2
+
+{
+  "result": [{
+      "request": {...},
+      "reports": {...}
+  }, {
+      "request": {...},
+      "reports": {...}
+  }]
+}
+```
+
 ## Get Data Content by Hash
 
 ```bash
