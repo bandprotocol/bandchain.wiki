@@ -1,6 +1,17 @@
 # Welcome to the BandChain Wiki!
 
-Band Protocol is a cross-chain data oracle platform that aggregates and connects real-world data and APIs to smart contracts.
+This live document outlines implementation plans and research directions for [Band Protocol](https://bandprotocol.com)'s decentralized crosschain data-oracle network. The implementations of the core protocol and its supporting tools are available for public inspection on [Github](https://github.com/bandprotocol/bandchain).
+# Introduction
+
+The majority of existing smart contract platforms, while support trustless execution of arbitrary programs, lack access to real-world data. This renders smart contracts not as useful. BandChain connects public blockchains with off-chain information, with the following design goals.
+
+1. **Speed and Scalability:** The system must be able to serve a large quantity of data requests to multiple public blockchains with minimal latency and high throughput. The expected response time must be in the order of seconds.
+
+2. **Cross-Chain Compatibility:** The system must be blockchain-agnostic and able to serve data to most available public blockchains. Verification of data authenticity on the target blockchains must be efficient and trustless.
+
+3. **Data Flexibility:** The system must be generic and able to support different ways to fetch and aggregate data, including both permissionless, publicly available data and information guarded by centralized parties.
+
+BandChain achieves the aforementioned goals with a blockchain specifically built for off-chain data curation. The blockchain supports generic data requests and on-chain aggregations with WebAssembly-powered oracle scripts. Oracle results on BandChain blockchain can be sent across to other blockchains via the [Inter-Blockchain Communication protocol (IBC)](https://cosmos.network/ibc/) or customized one-way bridges with minimal latency.
 
 ## Content
 
