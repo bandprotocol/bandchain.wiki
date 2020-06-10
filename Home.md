@@ -1,7 +1,8 @@
 # Welcome to the BandChain Wiki!
 
-This live document outlines implementation plans and research directions for [Band Protocol](https://bandprotocol.com)'s decentralized crosschain data-oracle network. The implementations of the core protocol and its supporting tools are available for public inspection on [Github](https://github.com/bandprotocol/bandchain).
-# Introduction
+This live wiki outlines implementation plans and research directions for [Band Protocol](https://bandprotocol.com)'s decentralized crosschain data-oracle network. The implementations of the core protocol and its supporting tools are available for public inspection on [Github](https://github.com/bandprotocol/bandchain).
+
+## Introduction
 
 The majority of existing smart contract platforms, while support trustless execution of arbitrary programs, lack access to real-world data. This renders smart contracts not as useful. BandChain connects public blockchains with off-chain information, with the following design goals.
 
