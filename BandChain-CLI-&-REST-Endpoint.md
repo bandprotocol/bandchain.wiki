@@ -1,5 +1,8 @@
 ## Get Data Source by ID
 
+**Path**: `/oracle/data_sources/{id}`
+**Method**: `GET`
+
 ```bash
 $ bandcli query oracle data-source 1
 $ curl -X GET http://localhost:1317/oracle/data_sources/1
@@ -14,7 +17,10 @@ $ curl -X GET http://localhost:1317/oracle/data_sources/1
 #   }
 # }
 ```
-## Get Oracle Script by ID 
+## Get Oracle Script by ID
+
+**Path**: `/oracle/oracle_scripts/{id}`
+**Method**: `GET`
 
 ```bash
 $ bandcli query oracle oracle-script 1
@@ -34,6 +40,9 @@ $ curl -X GET http://localhost:1317/oracle/oracle_scripts/1
 ```
 
 ## Get Data Oracle Request by ID
+
+**Path**: `/oracle/requests/{id}`
+**Method**: `GET`
 
 ```bash
 $ bandcli query oracle request 1
@@ -74,6 +83,9 @@ $ curl -X GET http://localhost:1317/oracle/requests/1
 ```
 ## Search Data Requests by Query Info
 
+**Path**: `/oracle/requests?oid={oracle-script-id}&calldata={calldata}&min-count={min-count}&limit={limit}&page={page}`
+**Method**: `GET`
+
 ```bash
 $ bandcli query oracle requests --oid 1 --calldata AAAA --min-count 5 --limit 10 --page 2
 $ curl -X GET http://localhost:1317/oracle/requests?oid=1&calldata=AAAA&min-count=5&limit=10&page=2
@@ -91,6 +103,9 @@ $ curl -X GET http://localhost:1317/oracle/requests?oid=1&calldata=AAAA&min-coun
 
 ## Get Data Content by Hash
 
+**Path**: `/oracle/data/{hash}`
+**Method**: `GET`
+
 ```bash
 $ curl -X GET http://localhost:1317/oracle/data/c56de9061a78ac96748c83e8a22330accf6ee8ebb499c8525613149a70ec49d0
 
@@ -99,6 +114,42 @@ $ curl -X GET http://localhost:1317/oracle/data/c56de9061a78ac96748c83e8a22330ac
 # import json
 # import urllib.request
 # ...
+```
+
+## Get Reporters by Validator Address
+
+**Path**: `/oracle/reporters/{validator-address}`
+**Method**: `GET`
+
+```bash
+$ bandcli query oracle reporters bandvaloper1p40yh3zkmhcv0ecqp3mcazy83sa57rgjde6wec
+$ curl -X GET http://localhost:1317/oracle/reporters/bandvaloper1p40yh3zkmhcv0ecqp3mcazy83sa57rgjde6wec
+
+# {
+#   "height": "27",
+#   "result": [
+#     "band1p40yh3zkmhcv0ecqp3mcazy83sa57rgjp07dun",
+#     "band1m5lq9u533qaya4q3nfyl6ulzqkpkhge9q8tpzs"
+#   ]
+# }
+```
+
+## Get Report Info by Validator Address
+
+**Path**: `/oracle/report-info/{validator-address}`
+**Method**: `GET`
+
+```bash
+$ bandcli query oracle report-info bandvaloper1p40yh3zkmhcv0ecqp3mcazy83sa57rgjde6wec
+$ curl -X GET http://localhost:1317/oracle/report-info/bandvaloper1p40yh3zkmhcv0ecqp3mcazy83sa57rgjde6wec
+
+# {
+#   "height": "1083",
+#   "result": {
+#     "consecutive_missed": "1",
+#     "validator": "bandvaloper1p40yh3zkmhcv0ecqp3mcazy83sa57rgjde6wec"
+#   }
+# }
 ```
 
 ## Get BandChain Oracle Governance Parameters
@@ -119,6 +170,25 @@ $ curl -X GET http://localhost:1317/oracle/params
 #     "max_consecutive_misses": "10",
 #     "max_raw_request_count": "16",
 #     "per_validator_request_gas": "30000"
+#   }
+# }
+```
+
+## Get BandChain Oracle Counts
+
+**Path**: `/oracle/counts`
+**Method**: `GET`
+
+```bash
+# $ bandcli query oracle counts
+# $ curl -X GET http://localhost:1317/oracle/counts
+
+# {
+#   "height": "3462",
+#   "result": {
+#     "data_source_count": "14",
+#     "oracle_script_count": "13",
+#     "request_count": "3"
 #   }
 # }
 ```
