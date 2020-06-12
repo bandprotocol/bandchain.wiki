@@ -136,12 +136,12 @@ $ curl -X GET http://localhost:1317/oracle/reporters/bandvaloper1p40yh3zkmhcv0ec
 
 ## Get Report Info by Validator Address
 
-**Path**: `/oracle/report-info/{validator-address}`
+**Path**: `/oracle/report_info/{validator-address}`
 **Method**: `GET`
 
 ```bash
-$ bandcli query oracle report-info bandvaloper1p40yh3zkmhcv0ecqp3mcazy83sa57rgjde6wec
-$ curl -X GET http://localhost:1317/oracle/report-info/bandvaloper1p40yh3zkmhcv0ecqp3mcazy83sa57rgjde6wec
+$ bandcli query oracle report_info bandvaloper1p40yh3zkmhcv0ecqp3mcazy83sa57rgjde6wec
+$ curl -X GET http://localhost:1317/oracle/report_info/bandvaloper1p40yh3zkmhcv0ecqp3mcazy83sa57rgjde6wec
 
 # {
 #   "height": "1083",
