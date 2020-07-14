@@ -5,6 +5,7 @@ When selecting the algorithm to use in selecting validators to respond to oracle
 1. A validator with a higher voting power should have a higher chance of being chosen than one with a lower voting power
 2. Every validator should still have a chance to be selected
 
+<!---
 ## Selection Algorithm
 
 ### Selection Space Constraint
@@ -59,7 +60,7 @@ The selection space reduction for each selection round is shown below.
 ![Formula Round Four](https://latex.codecogs.com/svg.latex?r=3,y_3=(10-2+1)^{\frac{4-3-1}{4-1}}+2-1=2)
 
 ![Selection Space Round Four](https://i.ibb.co/wSDqTfs/Untitled.png)
-
+-->
 ## Validator Selection
 
 Once we have a selection space, we have to select a specific validator from that list. To do this, we make use of a random number generator.
