@@ -63,7 +63,7 @@ The expected result should be:
     "stdout": "Hello lambda\n",
     "stderr": "",
     "error": "",
-    "version": "lambda:1.1.0" // TODO: update version
+    "version": "lambda:1.2.4"
 }
 ```
 
@@ -167,6 +167,6 @@ The expected result should be:
     "stdout": "Hello lambda\n",
     "stderr": "",
     "error": "",
-    "version": "lambda:1.1.0" // TODO: update version
+    "version": "lambda:1.2.4"
 }
 ```
