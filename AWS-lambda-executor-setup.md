@@ -128,6 +128,7 @@ Follow the following steps:
 - Choose **Playload fromat version** to 2.0
 - Set default to another field 
 
+![](https://i.imgur.com/Xc4Lms8.png)
 ![](https://i.imgur.com/Jf0xzag.png)
 
 Aftter that's done, go back the to **Attach authorizers to routes** menu. Click **ANY**, choose your authorizer, then click **Attach authorizer**
