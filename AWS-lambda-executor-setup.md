@@ -1,5 +1,3 @@
-## AWS lambda executor setup
-
 # Setting Up Yoda with Lambda Executor 
 
 Yoda uses an external executor to resolve requests to data sources. Currently, it supports AWS Lambda (through REST interface). In future releases, yoda will support more executors and allow you to specify multiple executors to add redundancy.
