@@ -63,9 +63,9 @@ The expected result should be:
     "stdout": "Hello lambda\n",
     "stderr": "",
     "error": "",
-    "version": "lambda:1.1.0" // TODO: update version
+    "version": "lambda:1.3.0"
 }
-```
+```T
 
 If all goes well, you can configure the endpoint as `yoda`’s executor.
 
@@ -163,6 +163,6 @@ The expected result should be:
     "stdout": "Hello lambda\n",
     "stderr": "",
     "error": "",
-    "version": "lambda:1.1.0" // TODO: update version
+    "version": "lambda:1.3.0"
 }
 ```
