@@ -14,3 +14,8 @@
 * [Oracle WebAssembly (Owasm)](https://github.com/bandprotocol/bandchain/wiki/Oracle-WebAssembly-(Owasm))
 * [Remote Data Source Executor](https://github.com/bandprotocol/bandchain/wiki/Remote-Data-Source-Executor)
 * [BandChain CLI & REST Endpoint](https://github.com/bandprotocol/bandchain/wiki/BandChain-CLI-&-REST-Endpoint)
+
+# Guide
+
+* [Wenchang Testnet 3 Upgrade Instructions](https://github.com/bandprotocol/bandchain/wiki/Wenchang-testnet-3-Upgrade-Instructions)
+* [AWS lambda executor setup](https://github.com/bandprotocol/bandchain/wiki/AWS-lambda-executor-setup)
