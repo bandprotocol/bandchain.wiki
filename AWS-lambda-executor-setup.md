@@ -65,7 +65,7 @@ The expected result should be:
     "error": "",
     "version": "lambda:1.3.0"
 }
-```T
+```
 
 If all goes well, you can configure the endpoint as `yoda`’s executor.
 
