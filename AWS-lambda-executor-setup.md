@@ -63,7 +63,7 @@ The expected result should be:
     "stdout": "Hello lambda\n",
     "stderr": "",
     "error": "",
-    "version": "lambda:1.3.0"
+    "version": "lambda:1.1.0" // TODO: update version
 }
 ```
 
@@ -122,13 +122,17 @@ Click **Manage authorizers** and **Create** authorizer
 ![](https://i.imgur.com/vOCGAXq.png)
 
 
-We will use the **Lambda** as the authorizer type and choose Lambda function to Lambda authorizer that we set up on **Creating Lambda Function** section
+Follow the following steps:
+- Select the **Lambda** as the authorizer type
+- Choose **AWS region** and **Lambda function** to Lambda authorizer that we set up on **Creating Authorizer Function** section
+- Choose **Playload fromat version** to 2.0
+- Set default to another field 
 
-![](https://i.imgur.com/O9mqYxn.png)
+![](https://i.imgur.com/Jf0xzag.png)
 
 Aftter that's done, go back the to **Attach authorizers to routes** menu. Click **ANY**, choose your authorizer, then click **Attach authorizer**
 
-![](https://i.imgur.com/DqIVEZS.png)
+![](https://i.imgur.com/HCWtrfF.png)
 
 Once complete, you will see a **Lambda** badge
 
@@ -163,6 +167,6 @@ The expected result should be:
     "stdout": "Hello lambda\n",
     "stderr": "",
     "error": "",
-    "version": "lambda:1.3.0"
+    "version": "lambda:1.1.0" // TODO: update version
 }
 ```
