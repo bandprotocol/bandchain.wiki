@@ -13,7 +13,7 @@ In case the upgrade doesn't go as planned or not enough validators come online i
 
 **Note**: It is assumed you are currently operating a node running **v0.2.4**
 
-The upgrade height for this testnet is <TBD> (will be determined)
+The upgrade height for this testnet is **TBD** (will be coordinated on Discord)
 
 1. Stop current node by running the command below
 ```bash
