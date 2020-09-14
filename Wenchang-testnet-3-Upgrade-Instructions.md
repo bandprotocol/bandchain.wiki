@@ -1,1 +1,115 @@
+
+# Wenchang testnet 3 Upgrade Instructions
+
+This document describes the procedure to upgrade from a  Wenchang-testnet3 node to a Guanyu-testnet3 node. We will perform these steps together on `September 17,2020 at 14:00 UTC`.
+
+## Recovery
+
+Before exporting our `band-wenchang-testnet3` state, we recommend that validators take a full data snapshot at the export height before proceeding. In most cases, this can be done by backing up the `.bandcli` and `.bandd` directories.
+
+You'll also need to back-up the `~/.bandd/data/priv_validator_state.json` file after stopping your node process. This file is updated every block as your validator participates in a consensus round. It is a critical file needed to prevent double-signing, in case the upgrade fails and the previous chain needs to be restarted.
+
+In case the upgrade doesn't go as planned or not enough validators come online in a sufficient and agreed upon amount of time, validators and operators must downgrade back to **v0.2.4** and restore to their latest snapshot before restarting their nodes.
+
 ## Upgrade Procedure
+
+**Note**: It is assumed you are currently operating a node running **v0.2.4**
+
+The upgrade height for this testnet is <TBD> (will be determined)
+
+1. Stop current node by running the command below
+```bash
+sudo systemctl stop bandd
+```
+
+2. Export the existing state from `band-wenchang-testnet3`
+
+**NOTE**: It is recommended for validator and sentry nodes to backup `data` snapshot at the export height before proceeding. Please look at [Recovery](#Recovery) section for more detail.
+
+```
+bandd export --for-zero-height --height=xx > wenchang_testnet3_genesis_export.json
+```
+
+3. Verify the SHA256 has of the sorted genesis file (We will announce the expected hash on discord channel)
+```shell
+$ sudo apt-get install jq
+jq -S -c -M '' wenchang_testnet3_genesis_export.json | shasum -a 256
+```
+
+4. Rename the old `bandd` and `bandcli` directories to another name
+```bash
+mv /usr/local/bin/bandd /usr/local/bin/wenchang_bandd
+mv /usr/local/bin/bandcli /usr/local/bin/wenchang_bandcli
+```
+
+5. After this step, we require `bandd` **v1.2.4**. This can be built by calling the following commands.
+```bash
+sudo apt-get update
+sudo apt-get install -y build-essential
+
+# Install go
+wget https://golang.org/dl/go1.14.9.linux-amd64.tar.gz
+sudo tar -C /usr/local -xzf go1.14.9.linux-amd64.tar.gz
+
+echo "export PATH=\$PATH:/usr/local/go/bin:~/go/bin" >> $HOME/.profile
+source ~/.profile
+    
+# Clone code and build bandd, bandcli, and yoda
+git clone https://github.com/bandprotocol/bandchain
+cd bandchain/chain
+git checkout v1.2.4 
+make install
+```
+
+6. Migrate the exported genesis state
+```bash
+cd $HOME
+bandd migrate wenchang_testnet3_genesis_export.json --chain-id=band-guanyu-testnet3 --genesis-time=2020-09-17T14:30:00Z > genesis.json
+    
+$ jq -S -c -M '' genesis.json | shasum -a 256
+# We will announce this hash on discord channel
+```
+7. Copy `GuanYu` genesis file and delete the old state
+```bash
+mv genesis.json ~/.bandd/config/genesis.json
+bandd unsafe-reset-all
+```
+
+8. Modify `/etc/systemd/system/bandd.service` file with new content (Replace location of bandd)
+```service
+[Unit]
+Description=BandChain Node Daemon
+After=network-online.target
+
+[Service]
+User=ubuntu
+ExecStart=/home/ubuntu/go/bin/bandd start --p2p.persistent_peers "ceb2fe644d03a33b3c1ba4a384384433e7bb5b6b@guanyu-testnet3-alice.node.bandchain.org:26656,dd8397061f31a0b99c5742049e2ffc8e3956f9c7@guanyu-testnet3-bob.node.bandchain.org:26656"
+Restart=always
+RestartSec=3
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
+```
+
+9. Start Gaunyu testnet
+```
+sudo systemctl daemon-reload
+sudo systemctl start bandd
+```
+
+You can tail the log output with `journalctl -u bandd.service -f`. If all goes well, you should see that the node daemon has started syncing after pass agreed block time (`2020-09-17T14:30:00Z`).
+
+```
+... bandd: I[..] starting ABCI with Tendermint                module=main 
+... bandd: I[..] Executed block                               module=state height=1 validTxs=0 invalidTxs=0
+... bandd: I[..] Committed state                              module=state height=1 txs=0 appHash=...
+...
+```
+
+10. If chain start running, you need to migrate the `Wenchang` keys (e.g. validator key) from previous key store to new key store to send transaction on new node.
+```bash
+bandcli keys migrate
+```
+
+Answer `No` on key that you want to migrate.
