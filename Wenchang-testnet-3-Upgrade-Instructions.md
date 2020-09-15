@@ -71,6 +71,14 @@ $ jq -S -c -M '' genesis.json | shasum -a 256
 ```bash
 mv genesis.json ~/.bandd/config/genesis.json
 bandd unsafe-reset-all
+
+sed -i -e \
+  's/index_tags/index_keys/g' \
+  $HOME/.bandd/config/config.toml
+
+sed -i -e \
+  's/index_all_tags/index_all_keys/g' \
+  $HOME/.bandd/config/config.toml
 ```
 
 8. Modify `/etc/systemd/system/bandd.service` file with new content (Replace location of bandd)
