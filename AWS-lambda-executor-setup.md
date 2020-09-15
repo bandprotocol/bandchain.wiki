@@ -68,7 +68,3 @@ The expected result should be:
 ```
 
 If all goes well, you can configure the endpoint as `yoda`’s executor.
-
-```shell
-yoda config executor "rest:<your_aws_lambda_endpoint>?timeout=7s"
-```
