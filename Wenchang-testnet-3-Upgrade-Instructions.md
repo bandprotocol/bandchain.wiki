@@ -1,14 +1,6 @@
 
 This document describes the procedure to upgrade from a  Wenchang-testnet3 node to a Guanyu-testnet3 node. We will perform these steps together on `September 17,2020 at 14:00 UTC`.
 
-## Recovery
-
-Before exporting our `band-wenchang-testnet3` state, we recommend that validators take a full data snapshot at the export height before proceeding. In most cases, this can be done by backing up the `.bandcli` and `.bandd` directories.
-
-You'll also need to back-up the `~/.bandd/data/priv_validator_state.json` file after stopping your node process. This file is updated every block as your validator participates in a consensus round. It is a critical file needed to prevent double-signing, in case the upgrade fails and the previous chain needs to be restarted.
-
-In case the upgrade doesn't go as planned or not enough validators come online in a sufficient and agreed upon amount of time, validators and operators must downgrade back to **v0.2.4** and restore to their latest snapshot before restarting their nodes.
-
 ## Upgrade Procedure
 
 **Note**: It is assumed you are currently operating a node running **v0.2.4**
@@ -20,7 +12,7 @@ The upgrade height for this testnet is **TBD** (will be coordinated on Discord)
 sudo systemctl stop bandd
 ```
 
-2. Export the existing state from `band-wenchang-testnet3`
+2. Backup current folders and export the existing state from `band-wenchang-testnet3`
 
 **NOTE**: It is recommended for validator and sentry nodes to backup `data` snapshot at the export height before proceeding. Please look at [Recovery](#Recovery) section for more detail.
 ```
@@ -130,3 +122,67 @@ bandcli keys migrate
 ```
 
 Answer `No` on key that you want to migrate.
+
+## Recovery
+
+Before exporting our `band-wenchang-testnet3` state, we recommend that validators take a full data snapshot at the export height before proceeding. In most cases, this can be done by backing up the `.bandcli` and `.bandd` directories.
+
+You'll also need to back-up the `~/.bandd/data/priv_validator_state.json` file after stopping your node process. This file is updated every block as your validator participates in a consensus round. It is a critical file needed to prevent double-signing, in case the upgrade fails and the previous chain needs to be restarted.
+
+In case the upgrade doesn't go as planned or not enough validators come online in a sufficient and agreed upon amount of time, validators and operators must downgrade back to **v0.2.4** and restore to their latest snapshot before restarting their nodes.
+
+In case we need to reset to wenchang testnet, please follow these steps.
+
+1. Remove `bandd` and `bandcli` Guanyu version
+```bash
+rm -r ~/go/bin
+```
+
+2. Rename `bandd` and `bandcli` back to Wenchang version
+```
+sudo mv /usr/local/bin/wenchang_bandd /usr/local/bin/bandd 
+sudo mv /usr/local/bin/wenchang_bandcli /usr/local/bin/bandcli 
+```
+3. Recover `.bandd` and `.bandcli` directories by backup folders
+
+```
+# Remove failed folder
+rm -r ~/.bandd
+rm -r ~/.bandcli
+
+# Recover backup 
+cp -r ~/.bandd.bak ~/.bandd
+cp -r ~/.bandcli.bak ~/.bandcli
+```
+
+4. Copy old service file to `/etc/systemd/system/bandd.service`
+```service
+[Unit]
+Description=BandChain Node Daemon
+After=network-online.target
+
+[Service]
+User=ubuntu
+ExecStart=/usr/local/bin/bandd start --p2p.persistent_peers "ceb2fe644d03a33b3c1ba4a384384433e7bb5b6b@wenchang-testnet3-alice.node.bandchain.org:26656,dd8397061f31a0b99c5742049e2ffc8e3956f9c7@wenchang-testnet3-bob.node.bandchain.org:26656"
+Restart=always
+RestartSec=3
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
+```
+
+5. Restart `bandd` service
+```
+sudo systemctl daemon-reload
+sudo systemctl start bandd
+```
+
+Tail the log output with `journalctl -u bandd.service -f`. If all goes well, you should see that the node daemon has started syncing on `wenchang-testnet3` chain again.
+
+```
+... bandd: I[..] starting ABCI with Tendermint                module=main 
+... bandd: I[..] Executed block                               module=state height=xx validTxs=0 invalidTxs=0
+... bandd: I[..] Committed state                              module=state height=xx txs=0 appHash=...
+...
+```
