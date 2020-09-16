@@ -65,6 +65,7 @@ make install
 cd $HOME
 bandd migrate wenchang_testnet3_genesis_export.json --chain-id=band-guanyu-testnet3 --genesis-time=2020-09-17T14:30:00Z > genesis.json
 
+# Block gas limit on GuanYu is 5000000
 $ sed -E -i \
     's/\"max_gas\":\"[[:digit:]]+\"/\"max_gas\":\"5000000\"/' \
     genesis.json
