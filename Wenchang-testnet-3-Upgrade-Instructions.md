@@ -16,7 +16,11 @@ sudo systemctl stop bandd
 
 **NOTE**: It is recommended for validator and sentry nodes to backup `data` snapshot at the export height before proceeding. Please look at [Recovery](#Recovery) section for more detail.
 ```
-# Copy `.bandd` and `.bandcli`
+# Remove old backup(in case have old backup)
+rm -r $HOME/.bandd.bak
+rm -r $HOME/.bandcli.bak
+
+# Copy `.bandd` and `.bandcli` 
 cp -r $HOME/.bandd $HOME/.bandd.bak
 cp -r $HOME/.bandcli $HOME/.bandcli.bak 
 
