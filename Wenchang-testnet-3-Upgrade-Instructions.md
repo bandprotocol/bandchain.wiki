@@ -71,7 +71,10 @@ $ jq -S -c -M '' genesis.json | shasum -a 256
 ```bash
 mv genesis.json ~/.bandd/config/genesis.json
 bandd unsafe-reset-all
+```
 
+8. Upgrade `config.toml` in `tx_index` field
+```bash
 sed -i -e \
   's/index_tags/index_keys/g' \
   $HOME/.bandd/config/config.toml
@@ -81,7 +84,7 @@ sed -i -e \
   $HOME/.bandd/config/config.toml
 ```
 
-8. Modify `/etc/systemd/system/bandd.service` file with new content (Replace location of bandd)
+9. Modify `/etc/systemd/system/bandd.service` file with new content (Replace location of bandd)
 ```service
 [Unit]
 Description=BandChain Node Daemon
@@ -98,7 +101,7 @@ LimitNOFILE=4096
 WantedBy=multi-user.target
 ```
 
-9. Start Gaunyu testnet
+10. Start Gaunyu testnet
 ```
 sudo systemctl daemon-reload
 sudo systemctl start bandd
@@ -113,7 +116,7 @@ You can tail the log output with `journalctl -u bandd.service -f`. If all goes w
 ...
 ```
 
-10. If chain start running, you need to migrate the `Wenchang` keys (e.g. validator key) from previous key store to new key store to send transaction on new node.
+11. If chain start running, you need to migrate the `Wenchang` keys (e.g. validator key) from previous key store to new key store to send transaction on new node.
 ```bash
 bandcli keys migrate
 ```
