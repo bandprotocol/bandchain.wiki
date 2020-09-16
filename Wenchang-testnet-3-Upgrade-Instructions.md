@@ -133,17 +133,22 @@ In case the upgrade doesn't go as planned or not enough validators come online i
 
 In case we need to reset to wenchang testnet, please follow these steps.
 
-1. Remove `bandd` and `bandcli` Guanyu version
+1. Stop current node by running the command below
+```bash
+sudo systemctl stop bandd
+```
+
+2. Remove `bandd` and `bandcli` Guanyu version
 ```bash
 rm -r ~/go/bin
 ```
 
-2. Rename `bandd` and `bandcli` back to Wenchang version
+3. Rename `bandd` and `bandcli` back to Wenchang version
 ```
 sudo mv /usr/local/bin/wenchang_bandd /usr/local/bin/bandd 
 sudo mv /usr/local/bin/wenchang_bandcli /usr/local/bin/bandcli 
 ```
-3. Recover `.bandd` and `.bandcli` directories by backup folders
+4. Recover `.bandd` and `.bandcli` directories by backup folders
 
 ```
 # Remove failed folder
@@ -155,7 +160,7 @@ cp -r ~/.bandd.bak ~/.bandd
 cp -r ~/.bandcli.bak ~/.bandcli
 ```
 
-4. Copy old service file to `/etc/systemd/system/bandd.service`
+5. Copy old service file to `/etc/systemd/system/bandd.service`
 ```service
 [Unit]
 Description=BandChain Node Daemon
@@ -172,7 +177,7 @@ LimitNOFILE=4096
 WantedBy=multi-user.target
 ```
 
-5. Restart `bandd` service
+6. Restart `bandd` service
 ```
 sudo systemctl daemon-reload
 sudo systemctl start bandd
