@@ -37,8 +37,8 @@ jq -S -c -M '' wenchang_testnet3_genesis_export.json | shasum -a 256
 
 4. Rename the old `bandd` and `bandcli` directories to another name
 ```bash
-mv /usr/local/bin/bandd /usr/local/bin/wenchang_bandd
-mv /usr/local/bin/bandcli /usr/local/bin/wenchang_bandcli
+sudo mv /usr/local/bin/bandd /usr/local/bin/wenchang_bandd
+sudo mv /usr/local/bin/bandcli /usr/local/bin/wenchang_bandcli
 ```
 
 5. After this step, we require `bandd` **v1.2.4**. This can be built by calling the following commands.
