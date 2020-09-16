@@ -25,7 +25,7 @@ cp -r $HOME/.bandd $HOME/.bandd.bak
 cp -r $HOME/.bandcli $HOME/.bandcli.bak 
 
 # Export genesis file
-bandd export --for-zero-height --height=xx > wenchang_testnet3_genesis_export.json
+/usr/local/bin/bandd export --for-zero-height --height=xx > wenchang_testnet3_genesis_export.json
 ```
 
 3. Verify the SHA256 has of the sorted genesis file (We will announce the expected hash on discord channel)
