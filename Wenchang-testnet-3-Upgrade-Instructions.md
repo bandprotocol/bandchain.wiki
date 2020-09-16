@@ -30,6 +30,7 @@ bandd export --for-zero-height --height=xx > wenchang_testnet3_genesis_export.js
 
 3. Verify the SHA256 has of the sorted genesis file (We will announce the expected hash on discord channel)
 ```shell
+$ sudo apt-get update
 $ sudo apt-get install jq
 jq -S -c -M '' wenchang_testnet3_genesis_export.json | shasum -a 256
 ```
