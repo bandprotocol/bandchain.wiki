@@ -28,7 +28,7 @@ sudo systemctl stop bandd
 cp -r $HOME/.bandd $HOME/.bandd.bak
 cp -r $HOME/.bandcli $HOME/.bandcli.bak 
 
-# Export genesisfile
+# Export genesis file
 bandd export --for-zero-height --height=xx > wenchang_testnet3_genesis_export.json
 ```
 
