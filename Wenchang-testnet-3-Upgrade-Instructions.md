@@ -23,8 +23,14 @@ sudo systemctl stop bandd
 2. Export the existing state from `band-wenchang-testnet3`
 
 **NOTE**: It is recommended for validator and sentry nodes to backup `data` snapshot at the export height before proceeding. Please look at [Recovery](#Recovery) section for more detail.
+```
 
 ```
+# Copy `.bandd` and `.bandcli`
+cp -r $HOME/.bandd $HOME/.bandd.bak
+cp -r $HOME/.bandcli $HOME/.bandcli.bak 
+
+# Export genesisfile
 bandd export --for-zero-height --height=xx > wenchang_testnet3_genesis_export.json
 ```
 
