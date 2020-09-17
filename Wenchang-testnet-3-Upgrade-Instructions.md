@@ -117,7 +117,7 @@ You can tail the log output with `journalctl -u bandd.service -f`. If all goes w
 ...
 ```
 
-11. If chain start running, you need to migrate the `Wenchang` keys (e.g. validator key) from previous key store to new key store to send transaction on new node.
+11. If chain starts running, you need to migrate the `Wenchang` keys (e.g. validator key) from previous key store to new key store to send transaction on new node.
 ```bash
 bandcli keys migrate
 ```
