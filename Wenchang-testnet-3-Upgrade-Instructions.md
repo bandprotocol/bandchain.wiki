@@ -56,7 +56,7 @@ cp -r $HOME/.bandcli $HOME/.bandcli.bak
 $ sudo apt-get update
 $ sudo apt-get install jq
 jq -S -c -M '' wenchang_testnet3_genesis_export.json | shasum -a 256
-# Need to check hash on discord channel 
+4ce9e67ba7567cd279eba83e04520920af75f5175749978de448a666c8339052  -
 ```
 
 **Note** Please check this hash before doing the next step.
