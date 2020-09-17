@@ -92,7 +92,7 @@ cd $HOME
 bandd migrate wenchang_testnet3_genesis_export.json --chain-id=band-guanyu-testnet3 --genesis-time=2020-09-17T15:00:00Z > genesis.json
 
 $ jq -S -c -M '' genesis.json | shasum -a 256
-# We will announce this hash on discord channel
+716c82135b7f7b77f06bf4be440b43371113326e5fdc1c1ba91357d76bea8459  -
 ```
 
 **Note** Please check this hash before doing the next step.
