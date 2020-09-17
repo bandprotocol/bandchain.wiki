@@ -128,7 +128,7 @@ Answer `No` on key that you want to migrate.
 
 Before exporting our `band-wenchang-testnet3` state, we recommend that validators take a full data snapshot at the export height before proceeding. In most cases, this can be done by backing up the `.bandcli` and `.bandd` directories.
 
-You'll also need to back-up the `~/.bandd/data/priv_validator_state.json` file after stopping your node process. This file is updated every block as your validator participates in a consensus round. It is a critical file needed to prevent double-signing, in case the upgrade fails and the previous chain needs to be restarted.
+You'll also need to back-up the `~/.bandd/data/priv_validator_state.json` file after stopping your node process. This file is updated every block as your validator participates in a consensus round. It is a critical file needed to prevent double-signing, in case the upgrade fails, and the previous chain needs to be restarted.
 
 In case the upgrade doesn't go as planned or not enough validators come online in a sufficient and agreed upon amount of time, validators and operators must downgrade back to **v0.2.4** and restore to their latest snapshot before restarting their nodes.
 
