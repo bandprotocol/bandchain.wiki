@@ -56,7 +56,10 @@ cp -r $HOME/.bandcli $HOME/.bandcli.bak
 $ sudo apt-get update
 $ sudo apt-get install jq
 jq -S -c -M '' wenchang_testnet3_genesis_export.json | shasum -a 256
+# Need to check hash on discord channel 
 ```
+
+**Note** Please check this hash before doing the next step.
 
 5. Rename the old `bandd` and `bandcli` directories to another name
 ```bash
@@ -91,6 +94,9 @@ bandd migrate wenchang_testnet3_genesis_export.json --chain-id=band-guanyu-testn
 $ jq -S -c -M '' genesis.json | shasum -a 256
 # We will announce this hash on discord channel
 ```
+
+**Note** Please check this hash before doing the next step.
+
 8. Copy `GuanYu` genesis file and delete the old state
 ```bash
 mv genesis.json ~/.bandd/config/genesis.json
