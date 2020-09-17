@@ -1,5 +1,5 @@
 
-This document describes the procedure to upgrade from a  Wenchang-testnet3 node to a Guanyu-testnet3 node. We will perform these steps together on `September 17,2020 at 14:00 UTC`.
+This document describes the procedure to upgrade from a  Wenchang-testnet3 node to a Guanyu-testnet3 node. We will perform these steps together on `September 17, 2020 at 14:00 UTC`.
 
 ## Upgrade Procedure
 
