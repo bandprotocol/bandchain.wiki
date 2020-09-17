@@ -20,7 +20,7 @@ Click **Create function**. Once everything is complete, You will see this page.
 
 ![](https://i.imgur.com/wFBGAVn.png)
 
-Scroll down to Function code panel and click Actions -> Upload a `.zip` file. You will need to upload [the runtime zip](https://github.com/bandprotocol/bandchain/releases/download/v1.2.4/lambda-yoda.zip).
+Scroll down to Function code panel and click Actions -> Upload a `.zip` file. You will need to upload [the runtime zip](https://github.com/bandprotocol/bandchain/releases/download/v1.2.6/lambda-yoda.zip).
 
 ![](https://i.imgur.com/ZKPqUZN.png)
 
