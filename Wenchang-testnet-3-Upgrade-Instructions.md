@@ -41,7 +41,7 @@ sudo mv /usr/local/bin/bandd /usr/local/bin/wenchang_bandd
 sudo mv /usr/local/bin/bandcli /usr/local/bin/wenchang_bandcli
 ```
 
-5. After this step, we require `bandd` **v1.2.4**. This can be built by calling the following commands.
+5. After this step, we require `bandd` **v1.2.5**. This can be built by calling the following commands.
 ```bash
 sudo apt-get update
 sudo apt-get install -y build-essential
@@ -56,7 +56,7 @@ source ~/.profile
 # Clone code and build bandd, bandcli, and yoda
 git clone https://github.com/bandprotocol/bandchain
 cd bandchain/chain
-git checkout v1.2.4 
+git checkout v1.2.5 
 make install
 ```
 
