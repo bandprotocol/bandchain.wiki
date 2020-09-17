@@ -5,7 +5,7 @@ This document describes the procedure to upgrade from a  Wenchang-testnet3 node 
 
 **Note**: It is assumed you are currently operating a node running **v0.2.4+**
 
-The upgrade height for this testnet is **TBD** (will be coordinated on Discord)
+The upgrade height for this testnet is **305335** (will be coordinated on Discord)
 
 1. Stop current node by running the command below
 ```bash
@@ -48,7 +48,7 @@ cp -r $HOME/.bandd $HOME/.bandd.bak
 cp -r $HOME/.bandcli $HOME/.bandcli.bak 
 
 # Export genesis file
-/usr/local/bin/bandd export --for-zero-height --height=xx > wenchang_testnet3_genesis_export.json
+/usr/local/bin/bandd export --for-zero-height --height=305335 > wenchang_testnet3_genesis_export.json
 ```
 
 4. Verify the SHA256 has of the sorted genesis file (We will announce the expected hash on discord channel)
@@ -86,7 +86,7 @@ make install
 7. Migrate the exported genesis state
 ```bash
 cd $HOME
-bandd migrate wenchang_testnet3_genesis_export.json --chain-id=band-guanyu-testnet3 --genesis-time=2020-09-17T14:15:00Z > genesis.json
+bandd migrate wenchang_testnet3_genesis_export.json --chain-id=band-guanyu-testnet3 --genesis-time=2020-09-17T15:00:00Z > genesis.json
 
 $ jq -S -c -M '' genesis.json | shasum -a 256
 # We will announce this hash on discord channel
@@ -131,7 +131,7 @@ sudo systemctl daemon-reload
 sudo systemctl start bandd
 ```
 
-You can tail the log output with `journalctl -u bandd.service -f`. If all goes well, you should see that the node daemon has started syncing after pass agreed block time (`2020-09-17T14:30:00Z`).
+You can tail the log output with `journalctl -u bandd.service -f`. If all goes well, you should see that the node daemon has started syncing after pass agreed block time (`2020-09-17T15:00:00Z`).
 
 ```
 ... bandd: I[..] starting ABCI with Tendermint                module=main 
