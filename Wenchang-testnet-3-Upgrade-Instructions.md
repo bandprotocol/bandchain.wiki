@@ -22,6 +22,17 @@ wget https://github.com/bandprotocol/bandchain/releases/download/v0.2.5/bandcli_
 chmod +x bandcli_linux_amd64
 sudo mv bandcli_linux_amd64 /usr/local/bin/bandcli
 ```
+Check `bandd` and `bandcli` version
+```
+$ bandd version --long
+name: bandchain
+server_name: bandd
+client_name: bandcli
+version: 0.2.5
+commit: 99ee7800f6c534c7aa4d37180817d2c6ca96ba56
+build_tags: ledger
+go: go version go1.14.7 linux/amd64
+```
 
 3. Backup current folders and export the existing state from `band-wenchang-testnet3`
 
