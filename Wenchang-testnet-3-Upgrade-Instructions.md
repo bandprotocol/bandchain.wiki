@@ -3,11 +3,16 @@ This document describes the procedure to upgrade from a  Wenchang-testnet3 node 
 
 ## Upgrade Procedure
 
-**Note**: It is assumed you are currently operating a node running **v0.2.4**
+**Note**: It is assumed you are currently operating a node running **v0.2.4+**
 
 The upgrade height for this testnet is **TBD** (will be coordinated on Discord)
 
-0. Download binary release of Wenchang version **v0.2.5**
+1. Stop current node by running the command below
+```bash
+sudo systemctl stop bandd
+```
+
+2. Download binary release of Wenchang version **v0.2.5** (We fix bug when export for more detail you can look at the release description).
 ```
 wget https://github.com/bandprotocol/bandchain/releases/download/v0.2.5/bandd_linux_amd64
 chmod +x bandd_linux_amd64
@@ -17,12 +22,8 @@ wget https://github.com/bandprotocol/bandchain/releases/download/v0.2.5/bandcli_
 chmod +x bandcli_linux_amd64
 sudo mv bandcli_linux_amd64 /usr/local/bin/bandcli
 ```
-1. Stop current node by running the command below
-```bash
-sudo systemctl stop bandd
-```
 
-2. Backup current folders and export the existing state from `band-wenchang-testnet3`
+3. Backup current folders and export the existing state from `band-wenchang-testnet3`
 
 **NOTE**: It is recommended for validator and sentry nodes to backup `data` snapshot at the export height before proceeding. Please look at [Recovery](#Recovery) section for more detail.
 ```
@@ -38,20 +39,20 @@ cp -r $HOME/.bandcli $HOME/.bandcli.bak
 /usr/local/bin/bandd export --for-zero-height --height=xx > wenchang_testnet3_genesis_export.json
 ```
 
-3. Verify the SHA256 has of the sorted genesis file (We will announce the expected hash on discord channel)
+4. Verify the SHA256 has of the sorted genesis file (We will announce the expected hash on discord channel)
 ```shell
 $ sudo apt-get update
 $ sudo apt-get install jq
 jq -S -c -M '' wenchang_testnet3_genesis_export.json | shasum -a 256
 ```
 
-4. Rename the old `bandd` and `bandcli` directories to another name
+5. Rename the old `bandd` and `bandcli` directories to another name
 ```bash
 sudo mv /usr/local/bin/bandd /usr/local/bin/wenchang_bandd
 sudo mv /usr/local/bin/bandcli /usr/local/bin/wenchang_bandcli
 ```
 
-5. After this step, we require `bandd` **v1.2.5**. This can be built by calling the following commands.
+6. After this step, we require `bandd` **v1.2.5**. This can be built by calling the following commands.
 ```bash
 sudo apt-get update
 sudo apt-get install -y build-essential
@@ -70,7 +71,7 @@ git checkout v1.2.5
 make install
 ```
 
-6. Migrate the exported genesis state
+7. Migrate the exported genesis state
 ```bash
 cd $HOME
 bandd migrate wenchang_testnet3_genesis_export.json --chain-id=band-guanyu-testnet3 --genesis-time=2020-09-17T14:15:00Z > genesis.json
@@ -78,13 +79,13 @@ bandd migrate wenchang_testnet3_genesis_export.json --chain-id=band-guanyu-testn
 $ jq -S -c -M '' genesis.json | shasum -a 256
 # We will announce this hash on discord channel
 ```
-7. Copy `GuanYu` genesis file and delete the old state
+8. Copy `GuanYu` genesis file and delete the old state
 ```bash
 mv genesis.json ~/.bandd/config/genesis.json
 bandd unsafe-reset-all
 ```
 
-8. Upgrade `config.toml` in `tx_index` field
+9. Upgrade `config.toml` in `tx_index` field
 ```bash
 sed -i -e \
   's/index_tags/index_keys/g' \
@@ -95,7 +96,7 @@ sed -i -e \
   $HOME/.bandd/config/config.toml
 ```
 
-9. Modify `/etc/systemd/system/bandd.service` file with new content (Replace location of bandd)
+10. Modify `/etc/systemd/system/bandd.service` file with new content (Replace location of bandd)
 ```service
 [Unit]
 Description=BandChain Node Daemon
@@ -112,7 +113,7 @@ LimitNOFILE=4096
 WantedBy=multi-user.target
 ```
 
-10. Start Gaunyu testnet
+11. Start Gaunyu testnet
 ```
 sudo systemctl daemon-reload
 sudo systemctl start bandd
@@ -127,7 +128,7 @@ You can tail the log output with `journalctl -u bandd.service -f`. If all goes w
 ...
 ```
 
-11. If chain starts running, you need to migrate the `Wenchang` keys (e.g. validator key) from previous key store to new key store to send transaction on new node.
+12. If chain starts running, you need to migrate the `Wenchang` keys (e.g. validator key) from previous key store to new key store to send transaction on new node.
 ```bash
 bandcli keys migrate
 ```
