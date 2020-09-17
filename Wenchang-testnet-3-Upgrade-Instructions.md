@@ -6,7 +6,16 @@ This document describes the procedure to upgrade from a  Wenchang-testnet3 node 
 **Note**: It is assumed you are currently operating a node running **v0.2.4**
 
 The upgrade height for this testnet is **TBD** (will be coordinated on Discord)
+0. Upgrade bandd to **v0.2.5**
+```
+wget https://github.com/bandprotocol/bandchain/releases/download/v0.2.5/bandd_linux_amd64
+chmod +x bandd_linux_amd64
+sudo mv bandd_linux_amd64 /usr/local/bin/bandd
 
+wget https://github.com/bandprotocol/bandchain/releases/download/v0.2.5/bandcli_linux_amd64
+chmod +x bandcli_linux_amd64
+sudo mv bandcli_linux_amd64 /usr/local/bin/bandcli
+```
 1. Stop current node by running the command below
 ```bash
 sudo systemctl stop bandd
