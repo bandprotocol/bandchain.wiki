@@ -12,7 +12,7 @@ The upgrade height for this testnet is **TBD** (will be coordinated on Discord)
 sudo systemctl stop bandd
 ```
 
-2. Download binary release of Wenchang version **v0.2.5** (We fix bug when export for more detail you can look at the release description).
+2. Download binary release of Wenchang version **v0.2.5** (We fix bug when export for more detail you can look at the [release description](https://github.com/bandprotocol/bandchain/releases/tag/v0.2.5).
 ```
 wget https://github.com/bandprotocol/bandchain/releases/download/v0.2.5/bandd_linux_amd64
 chmod +x bandd_linux_amd64
