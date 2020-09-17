@@ -5,7 +5,7 @@ This document describes the procedure to upgrade from a  Wenchang-testnet3 node 
 
 **Note**: It is assumed you are currently operating a node running **v0.2.4+**
 
-The upgrade height for this testnet is **305335** (will be coordinated on Discord)
+The upgrade height for this testnet is **305335**
 
 1. Stop current node by running the command below
 ```bash
