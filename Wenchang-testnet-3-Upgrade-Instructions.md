@@ -63,7 +63,7 @@ make install
 6. Migrate the exported genesis state
 ```bash
 cd $HOME
-bandd migrate wenchang_testnet3_genesis_export.json --chain-id=band-guanyu-testnet3 --genesis-time=2020-09-17T14:30:00Z > genesis.json
+bandd migrate wenchang_testnet3_genesis_export.json --chain-id=band-guanyu-testnet3 --genesis-time=2020-09-17T14:15:00Z > genesis.json
 
 $ jq -S -c -M '' genesis.json | shasum -a 256
 # We will announce this hash on discord channel
