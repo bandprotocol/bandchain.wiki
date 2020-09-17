@@ -7,7 +7,7 @@ This document describes the procedure to upgrade from a  Wenchang-testnet3 node 
 
 The upgrade height for this testnet is **TBD** (will be coordinated on Discord)
 
-0. Upgrade bandd to **v0.2.5**
+0. Download binary release of Wenchang version **v0.2.5**
 ```
 wget https://github.com/bandprotocol/bandchain/releases/download/v0.2.5/bandd_linux_amd64
 chmod +x bandd_linux_amd64
