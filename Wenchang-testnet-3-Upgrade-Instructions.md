@@ -25,6 +25,7 @@ sudo mv bandcli_linux_amd64 /usr/local/bin/bandcli
 Check `bandd` and `bandcli` version
 ```
 $ bandd version --long
+
 name: bandchain
 server_name: bandd
 client_name: bandcli
