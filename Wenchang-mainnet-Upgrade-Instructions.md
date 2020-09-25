@@ -55,7 +55,7 @@ cp -r $HOME/.bandcli $HOME/.bandcli.bak
 ```shell
 $ sudo apt-get update
 $ sudo apt-get install jq
-jq -S -c -M '' wenchang_testnet3_genesis_export.json | shasum -a 256
+jq -S -c -M '' wenchang_mainnet_genesis_export.json | shasum -a 256
 # TBD
 ```
 
@@ -131,7 +131,7 @@ LimitNOFILE=4096
 WantedBy=multi-user.target
 ```
 
-11. Start Gaunyu testnet
+11. Start Gaunyu mainnet
 ```
 sudo systemctl daemon-reload
 sudo systemctl start bandd
