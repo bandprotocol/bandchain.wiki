@@ -1,11 +1,11 @@
 
-This document describes the procedure to upgrade from a  Wenchang-mainnet node to a Guanyu-mainnet node. We will perform these steps together on `October 13, 2020 at 14:00 UTC`.
+This document describes the procedure to upgrade from a  Wenchang-mainnet node to a Guanyu-mainnet node. We will perform these steps together on `October 14, 2020 at 14:00 UTC`.
 
 ## Upgrade Procedure
 
 **Note**: It is assumed you are currently operating a node running **v0.2.4+**
 
-The upgrade height for mainnet is **4144141**
+The upgrade height for mainnet is **4172935**
 
 1. Stop current node by running the command below
 ```bash
@@ -48,7 +48,7 @@ cp -r $HOME/.bandd $HOME/.bandd.bak
 cp -r $HOME/.bandcli $HOME/.bandcli.bak 
 
 # Export genesis file
-/usr/local/bin/bandd export --for-zero-height --height=4144141 > wenchang_mainnet_genesis_export.json
+/usr/local/bin/bandd export --for-zero-height --height=4172935 > wenchang_mainnet_genesis_export.json
 ```
 
 4. Verify the SHA256 has of the sorted genesis file (We will announce the expected hash on discord channel)
@@ -89,7 +89,7 @@ make install
 7. Migrate the exported genesis state
 ```bash
 cd $HOME
-bandd migrate wenchang_mainnet_genesis_export.json --chain-id=band-guanyu-mainnet --genesis-time=2020-10-13T15:00:00Z > genesis.json
+bandd migrate wenchang_mainnet_genesis_export.json --chain-id=band-guanyu-mainnet --genesis-time=2020-10-14T15:00:00Z > genesis.json
 
 $ jq -S -c -M '' genesis.json | shasum -a 256
 # TBD
@@ -137,7 +137,7 @@ sudo systemctl daemon-reload
 sudo systemctl start bandd
 ```
 
-You can tail the log output with `journalctl -u bandd.service -f`. If all goes well, you should see that the node daemon has started syncing after pass agreed block time (`2020-10-13T15:00:00Z`).
+You can tail the log output with `journalctl -u bandd.service -f`. If all goes well, you should see that the node daemon has started syncing after pass agreed block time (`2020-10-14T15:00:00Z`).
 
 ```
 ... bandd: I[..] starting ABCI with Tendermint                module=main 
