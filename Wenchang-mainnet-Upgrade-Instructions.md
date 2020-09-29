@@ -1,11 +1,16 @@
 
-This document describes the procedure to upgrade from a  Wenchang-mainnet node to a Guanyu-mainnet node. We will perform these steps together at block 4172935 on `October 14, 2020 at 14:00 UTC`.
+This document describes the procedure to upgrade from a  Wenchang-mainnet node to a Guanyu-mainnet node. We will perform these steps together at block 4172935 on `October 14, 2020  at or around  14:00 UTC`.
 
 ## Upgrade Procedure
 
 **Note**: It is assumed you are currently operating a node running **v0.2.4+**
 
 The upgrade height for mainnet is **4172935**
+
+You may obtain the canonical UTC timestamp of the exported block by any of the following methods:
+- Block explorer (e.g. https://cosmoscan.io/block/4172935)
+- Through manually querying an RPC node (e.g. /block?height=4172935)
+- Through manually querying a Band REST client (e.g. /blocks/4172935)
 
 1. Stop current node by running the command below
 ```bash
@@ -89,7 +94,7 @@ make install
 7. Migrate the exported genesis state
 ```bash
 cd $HOME
-bandd migrate wenchang_mainnet_genesis_export.json --chain-id=band-guanyu-mainnet --genesis-time=2020-10-14T15:00:00Z > genesis.json
+bandd migrate wenchang_mainnet_genesis_export.json --chain-id=band-guanyu-mainnet --genesis-time=--genesis-time=[PLACEHOLDER] > genesis.json
 
 $ jq -S -c -M '' genesis.json | shasum -a 256
 # TBD
@@ -137,7 +142,7 @@ sudo systemctl daemon-reload
 sudo systemctl start bandd
 ```
 
-You can tail the log output with `journalctl -u bandd.service -f`. If all goes well, you should see that the node daemon has started syncing after pass agreed block time (`2020-10-14T15:00:00Z`).
+You can tail the log output with `journalctl -u bandd.service -f`. If all goes well, you should see that the node daemon has started syncing after pass agreed block time.
 
 ```
 ... bandd: I[..] starting ABCI with Tendermint                module=main 
