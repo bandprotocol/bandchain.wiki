@@ -1,5 +1,5 @@
 
-This document describes the procedure to upgrade from a  Wenchang-mainnet node to a Guanyu-mainnet node. We will perform these steps together on `October 14, 2020 at 14:00 UTC`.
+This document describes the procedure to upgrade from a  Wenchang-mainnet node to a Guanyu-mainnet node. We will perform these steps together at block 4172935 on `October 14, 2020 at 14:00 UTC`.
 
 ## Upgrade Procedure
 
