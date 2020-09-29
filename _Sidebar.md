@@ -17,5 +17,6 @@
 
 # Guide
 
+* [Wenchang to GuanYu mainnet Upgrade Instructions](https://github.com/bandprotocol/bandchain/wiki/Wenchang-to-GuanYu-mainnet-Upgrade-Instructions)
 * [Wenchang Testnet 3 Upgrade Instructions](https://github.com/bandprotocol/bandchain/wiki/Wenchang-testnet-3-Upgrade-Instructions)
 * [AWS lambda executor setup](https://github.com/bandprotocol/bandchain/wiki/AWS-lambda-executor-setup)
