@@ -119,7 +119,22 @@ sed -i -e \
   $HOME/.bandd/config/config.toml
 ```
 
-10. Modify `/etc/systemd/system/bandd.service` file with new content (Replace location of bandd)
+10. Update persistence peers of your node to BandChain peers.
+- If you run with a single validator, you can replace the old peers with new peers by this command
+```
+sed -E -i \
+  's/persistent_peers = \".*\"/persistent_peers = \"924a8094846222e14c7b86bfb42c0ddfd93cc6d1@gyms1.bandchain.org:26656, 4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@gyms2.bandchain.org:26656\"/' \
+  $HOME/.bandd/config/config.toml
+```
+- Otherwise, you use the validator-sentry model to run your system. Please remove the old peers and add the new peers at `$HOME/.band/config/config.toml`
+```
+Remove these old peers: 
+924a8094846222e14c7b86bfb42c0ddfd93cc6d1@wcms1.bandchain.org:26656,4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@wcms2.bandchain.org:26656
+And add new peers:
+924a8094846222e14c7b86bfb42c0ddfd93cc6d1@gyms1.bandchain.org:26656,4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@gyms2.bandchain.org:26656
+```
+
+11. Modify `/etc/systemd/system/bandd.service` file with new content (Replace location of bandd)
 ```service
 [Unit]
 Description=BandChain Node Daemon
@@ -127,7 +142,7 @@ After=network-online.target
 
 [Service]
 User=ubuntu
-ExecStart=/home/ubuntu/go/bin/bandd start --p2p.persistent_peers "924a8094846222e14c7b86bfb42c0ddfd93cc6d1@gcms1.bandchain.org:26656, 4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@gcms2.bandchain.org:26656"
+ExecStart=/home/ubuntu/go/bin/bandd start
 Restart=always
 RestartSec=3
 LimitNOFILE=4096
@@ -136,7 +151,7 @@ LimitNOFILE=4096
 WantedBy=multi-user.target
 ```
 
-11. Start Gaunyu mainnet
+12. Start Gaunyu mainnet
 ```
 sudo systemctl daemon-reload
 sudo systemctl start bandd
@@ -151,7 +166,9 @@ You can tail the log output with `journalctl -u bandd.service -f`. If all goes w
 ...
 ```
 
-12. If chain starts running, you need to migrate the `Wenchang` keys (e.g. validator key) from previous key store to new key store to send transaction on new node.
+**Noted**: Before proceeding the next instruction, please make sure the upgrade process has been successful. This command cannot revert, you can recover by the backup file only.
+
+13. Migrate the `Wenchang` keys (e.g. validator key) from the previous key store to the new key store for sending transactions on the new node. (Skip this step if you are upgrading sentry nodes)
 ```bash
 bandcli keys migrate
 ```
