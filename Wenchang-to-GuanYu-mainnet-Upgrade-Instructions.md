@@ -48,6 +48,14 @@ go: go version go1.14.7 linux/amd64
 rm -r $HOME/.bandd.bak
 rm -r $HOME/.bandcli.bak
 
+# Check $HOME/.bandd file space usage
+du -h --max-depth=0 $HOME/.bandd # the result would be 90G /home/ubuntu/.bandd
+
+90G    /home/ubuntu/.bandd
+
+# Make sure you have enough disk space
+df -h 
+
 # Copy `.bandd` and `.bandcli` 
 cp -r $HOME/.bandd $HOME/.bandd.bak
 cp -r $HOME/.bandcli $HOME/.bandcli.bak 
