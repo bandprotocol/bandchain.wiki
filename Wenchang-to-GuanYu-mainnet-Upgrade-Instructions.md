@@ -49,9 +49,7 @@ rm -r $HOME/.bandd.bak
 rm -r $HOME/.bandcli.bak
 
 # Check $HOME/.bandd file space usage
-du -h --max-depth=0 $HOME/.bandd # the result would be 90G /home/ubuntu/.bandd
-
-90G    /home/ubuntu/.bandd
+du -h --max-depth=0 $HOME/.bandd # the result would be ~90G /home/ubuntu/.bandd
 
 # Make sure you have enough disk space
 df -h 
