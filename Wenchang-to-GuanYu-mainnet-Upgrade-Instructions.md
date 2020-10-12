@@ -51,7 +51,7 @@ rm -r $HOME/.bandcli.bak
 # Check $HOME/.bandd file space usage
 du -h --max-depth=0 $HOME/.bandd # the result would be ~90G /home/ubuntu/.bandd
 
-# Make sure you have enough disk space
+# Make sure you have enough disk space for backup $HOME/.bandd
 df -h 
 
 # Copy `.bandd` and `.bandcli` 
