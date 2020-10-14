@@ -129,7 +129,7 @@ sed -i -e \
 - If you run with a single validator, you can replace the old peers with new peers by this command
 ```
 sed -E -i \
-  's/persistent_peers = \".*\"/persistent_peers = \"924a8094846222e14c7b86bfb42c0ddfd93cc6d1@gyms1.bandchain.org:26656, 4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@gyms2.bandchain.org:26656\"/' \
+  's/persistent_peers = \".*\"/persistent_peers = \"924a8094846222e14c7b86bfb42c0ddfd93cc6d1@gyms1.bandchain.org:26656,4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@gyms2.bandchain.org:26656\"/' \
   $HOME/.bandd/config/config.toml
 ```
 - Otherwise, you use the validator-sentry model to run your system. Please remove the old peers and add the new peers at `$HOME/.band/config/config.toml`
