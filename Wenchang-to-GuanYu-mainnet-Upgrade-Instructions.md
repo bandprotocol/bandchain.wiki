@@ -54,7 +54,7 @@ du -h --max-depth=0 $HOME/.bandd # the result would be ~90G /home/ubuntu/.bandd
 # Make sure you have enough disk space for backup $HOME/.bandd
 df -h 
 
-# Copy `.bandd` and `.bandcli` 
+# Copy `.bandd` and `.bandcli` (Estimated time ~11 mins)
 cp -r $HOME/.bandd $HOME/.bandd.bak
 cp -r $HOME/.bandcli $HOME/.bandcli.bak 
 
@@ -213,7 +213,7 @@ sudo mv /usr/local/bin/wenchang_bandcli /usr/local/bin/bandcli
 rm -r ~/.bandd
 rm -r ~/.bandcli
 
-# Recover backup 
+# Recover backup
 cp -r ~/.bandd.bak ~/.bandd
 cp -r ~/.bandcli.bak ~/.bandcli
 ```
