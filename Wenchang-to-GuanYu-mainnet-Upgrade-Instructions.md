@@ -226,7 +226,7 @@ After=network-online.target
 
 [Service]
 User=ubuntu
-ExecStart=/usr/local/bin/bandd start --p2p.persistent_peers "924a8094846222e14c7b86bfb42c0ddfd93cc6d1@wcms1.bandchain.org:26656, 4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@wcms2.bandchain.org:26656"
+ExecStart=/usr/local/bin/bandd start --p2p.persistent_peers "924a8094846222e14c7b86bfb42c0ddfd93cc6d1@wcms1.bandchain.org:26656,4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@wcms2.bandchain.org:26656"
 Restart=always
 RestartSec=3
 LimitNOFILE=4096
