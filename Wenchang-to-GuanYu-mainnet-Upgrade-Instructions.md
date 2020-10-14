@@ -103,7 +103,7 @@ cd $HOME
 bandd migrate wenchang_mainnet_genesis_export.json --chain-id=band-guanyu-mainnet --genesis-time=2020-10-14T15:02:58.885270063Z > genesis.json
 
 $ jq -S -c -M '' genesis.json | shasum -a 256
-# TBD
+9673376e8416d1e7fc87d271b8a9e5e3d3ce78a076b0d907d87c782bb0320e30  -
 ```
 
 **Note** Please check this hash before doing the next step.
