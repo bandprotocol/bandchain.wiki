@@ -67,7 +67,7 @@ cp -r $HOME/.bandcli $HOME/.bandcli.bak
 $ sudo apt-get update
 $ sudo apt-get install jq
 jq -S -c -M '' wenchang_mainnet_genesis_export.json | shasum -a 256
-# TBD
+5e947be3c4717446a35337a823e7944c2e211d0936d4af0ba405d360c1fbc0ab  -
 ```
 
 **Note** Please check this hash before doing the next step.
