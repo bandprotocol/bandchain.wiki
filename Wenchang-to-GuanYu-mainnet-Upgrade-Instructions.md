@@ -129,7 +129,7 @@ sed -i -e \
 - If you run with a single validator, you can replace the old peers with new peers by this command
 ```
 sed -E -i \
-  's/persistent_peers = \".*\"/persistent_peers = \"924a8094846222e14c7b86bfb42c0ddfd93cc6d1@gyms1.bandchain.org:26656,4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@gyms2.bandchain.org:26656\"/' \
+  's/persistent_peers = \".*\"/persistent_peers = \"924a8094846222e14c7b86bfb42c0ddfd93cc6d1@gyms1.bandchain.org:26656,4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@gyms2.bandchain.org:26656,9274f7c1c257c1473867a5d71c77a5124654867b@3.237.186.14:26656,ba204cd9585830048a288c08a6329cdb3e3b458d@139.162.27.96:26656,227a2a070a90e5e5ea396dc19bb81bccd2e71715@204.236.165.140:26656\"/' \
   $HOME/.bandd/config/config.toml
 ```
 - Otherwise, you use the validator-sentry model to run your system. Please remove the old peers and add the new peers at `$HOME/.band/config/config.toml`
@@ -137,7 +137,7 @@ sed -E -i \
 Remove these old peers: 
 924a8094846222e14c7b86bfb42c0ddfd93cc6d1@wcms1.bandchain.org:26656,4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@wcms2.bandchain.org:26656
 And add new peers:
-924a8094846222e14c7b86bfb42c0ddfd93cc6d1@gyms1.bandchain.org:26656,4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@gyms2.bandchain.org:26656
+924a8094846222e14c7b86bfb42c0ddfd93cc6d1@gyms1.bandchain.org:26656,4c0b2cadc5ec7de90379b4a8fb7e19c252c7e565@gyms2.bandchain.org:26656,9274f7c1c257c1473867a5d71c77a5124654867b@3.237.186.14:26656,ba204cd9585830048a288c08a6329cdb3e3b458d@139.162.27.96:26656,227a2a070a90e5e5ea396dc19bb81bccd2e71715@204.236.165.140:26656
 ```
 
 11. Modify `/etc/systemd/system/bandd.service` file with new content (Replace location of bandd)
