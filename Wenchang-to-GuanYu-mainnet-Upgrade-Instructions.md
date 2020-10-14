@@ -100,7 +100,7 @@ make install
 7. Migrate the exported genesis state
 ```bash
 cd $HOME
-bandd migrate wenchang_mainnet_genesis_export.json --chain-id=band-guanyu-mainnet --genesis-time=[PLACEHOLDER] > genesis.json
+bandd migrate wenchang_mainnet_genesis_export.json --chain-id=band-guanyu-mainnet --genesis-time=2020-10-14T15:02:58.885270063Z > genesis.json
 
 $ jq -S -c -M '' genesis.json | shasum -a 256
 # TBD
