@@ -52,7 +52,7 @@ To prevent such attempts at double signing, Cosmos, and by extension BandChain, 
 
 ### Unresponsiveness (Phase 1+)
 
-Finally, we also slash validators if they consistently fail to respond to data requests. If a validator failed to respond to `[CONSECUTIVE_UNRESPONSIVE_REQUESTS]` consecutive requests, they will be slashed an amount equal to `[SLASH_FRACTION_UNRESPONSIVENESS]`
+Finally, BandChain heavily penalizes validators if they consistently fail to respond to data requests. If a validator failed to respond to a request within `[REPORT_WINDOWS]` blocks (currently set to 100 blocks), they will get substantial lower staking rewards (currently set to 70%) until they activate their oracle status.  
 
 ## Gas and Network Fee
 
