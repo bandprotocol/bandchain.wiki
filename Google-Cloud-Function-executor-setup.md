@@ -2,7 +2,7 @@
 
 ## Creating Google Cloud Function
 
-In your Google cloud platfrom account, go to [Cloud Functions Page](https://console.cloud.google.com/functions) and click **Create function**.
+In your Google cloud platform account, go to [Cloud Functions Page](https://console.cloud.google.com/functions) and click **Create function**.
 
 ![](https://i.imgur.com/BaYqouG.png)
 
@@ -15,7 +15,7 @@ Follow the following steps:
 
 ![](https://i.imgur.com/FOlt2gw.png)
 
-Scroll further to **VARIABLES, NETWORKING AND ADVANCED SETTINGS** in **ADVANCED** section. We recommend using 1 GiB RAM and 12 seconds timeout.
+Scroll further to **VARIABLES, NETWORKING, AND ADVANCED SETTINGS** in **ADVANCED** section. We recommend using 1 GiB RAM and 12 seconds timeout.
 
 ![](https://i.imgur.com/CT3HR1z.png)
 
@@ -24,14 +24,14 @@ for **ENVIRONMENT VARIABLES** section, add 2 Runtime environment variables: `MAX
 
 ![](https://i.imgur.com/hILIEcJ.png)
 
-Click **next** go to the code setting
+Click **next** go to the code setting.
 
 ### Code part
 
 Follow the following steps:
-* Choose **Runtime** to `Python 3.7`
+* Choose **Runtime** to `Python 3.7.`
 * Set **Entry point** to `execute`
-* Choose **Source coude** to `ZIP Upload`
+* Choose **Source code** to `ZIP Upload`
 * You need to upload [the runtime zip]().
 * For **Stage bucket**, if you don't have an existing stage bucket, create a new one.
 * Then click **Deploy**
@@ -47,7 +47,7 @@ If the deployment is successful, You will see the correct symbol.
 
 ## Test your function
 
-Let's get `Triggre URL` by clicking function name and go to `Trigger` tab 
+Let's get `Trigger URL` by clicking the function name and go to `Trigger` tab. 
 
 ![](https://i.imgur.com/d0hIYtu.png)
 
