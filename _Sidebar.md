@@ -17,6 +17,7 @@
 
 # Guide
 
-* [Wenchang to GuanYu mainnet Upgrade Instructions](https://github.com/bandprotocol/bandchain/wiki/Wenchang-to-GuanYu-mainnet-Upgrade-Instructions)
 * [AWS lambda executor setup](https://github.com/bandprotocol/bandchain/wiki/AWS-lambda-executor-setup)
+* [Google cloud function executor setup](https://github.com/bandprotocol/bandchain/wiki/Google-Cloud-Function-executor-setup)
 * [How to apply to be an oracle validator on Guanyu mainnet](https://github.com/bandprotocol/bandchain/wiki/Instruction-for-apply-to-be-an-oracle-validator-on-Guanyu-mainnet)
+* [Wenchang to GuanYu mainnet Upgrade Instructions](https://github.com/bandprotocol/bandchain/wiki/Wenchang-to-GuanYu-mainnet-Upgrade-Instructions)
