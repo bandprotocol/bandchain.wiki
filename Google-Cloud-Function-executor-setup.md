@@ -32,7 +32,7 @@ Follow the following steps:
 * Choose **Runtime** to `Python 3.7.`
 * Set **Entry point** to `execute`
 * Choose **Source code** to `ZIP Upload`
-* You need to upload [the runtime zip](https://github.com/bandprotocol/bandchain/releases/download/v1.2.7-rc1/google_cloud_function.zip).
+* You need to upload [the runtime zip](https://github.com/bandprotocol/bandchain/releases/download/v1.2.7/google_cloud_function.zip).
 * For **Stage bucket**, if you don't have an existing stage bucket, create a new one.
 * Then click **Deploy**
 
